@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102a43"><title>MyHouseManager | Rental Management</title>
+<style>
+:root{--navy:#102a43;--navy2:#173f5f;--teal:#18a999;--bg:#f3f6fa;--ink:#172b4d;--muted:#68788d;--line:#e4eaf1;--white:#fff;--red:#c2414b;--amber:#a66b12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+.auth-wrap{min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr;background:#fff}.auth-brand{background:linear-gradient(145deg,#102a43,#1d5570);color:#fff;padding:8vw;display:flex;flex-direction:column;justify-content:center}.brand-mark{width:52px;height:52px;border-radius:16px;background:#18a999;display:grid;place-items:center;font-weight:900;font-size:24px}.auth-brand h1{font-size:clamp(34px,5vw,58px);line-height:1.05;margin:28px 0 16px}.auth-brand p{color:#c9d9e6;max-width:420px;font-size:17px}.auth-card{width:min(430px,calc(100% - 40px));margin:auto;padding:34px 0}.auth-card h2{font-size:28px;margin:0 0 8px}.muted{color:var(--muted)}.field{display:grid;gap:6px;margin:14px 0}.field label{font-size:13px;font-weight:700;color:#43556d}.field input,.field select,.field textarea{width:100%;border:1px solid #d8e0e9;border-radius:10px;padding:12px;background:#fff;color:var(--ink);outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px #18a99920}.btn{border:0;border-radius:10px;padding:11px 16px;background:var(--navy);color:#fff;font-weight:700}.btn:hover{filter:brightness(1.1)}.btn.primary{background:var(--teal)}.btn.light{background:#eaf3f5;color:var(--navy)}.btn.danger{background:#fff0f0;color:var(--red)}.btn.full{width:100%;margin-top:12px}.link-btn{border:0;background:none;color:#087f79;font-weight:700;padding:8px}
+.app{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:252px;background:var(--navy);color:#fff;padding:22px 15px;display:flex;flex-direction:column;z-index:5}.side-brand{display:flex;gap:11px;align-items:center;padding:4px 9px 24px}.side-brand .brand-mark{width:40px;height:40px;border-radius:12px;font-size:19px}.side-brand strong{display:block;font-size:15px}.side-brand small{color:#a9c0d1}.nav-label{font-size:10px;letter-spacing:1.4px;color:#8ba6ba;padding:12px 12px 7px}.nav-btn{display:flex;gap:12px;align-items:center;width:100%;border:0;background:transparent;color:#c5d4df;padding:12px;border-radius:9px;text-align:left;margin:2px 0}.nav-btn:hover,.nav-btn.active{background:#ffffff18;color:#fff}.nav-btn .ico{width:20px;text-align:center}.side-bottom{margin-top:auto;border-top:1px solid #ffffff22;padding-top:15px}.main{margin-left:252px;padding:26px 32px 48px;max-width:1600px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px}.topbar h1{font-size:25px;margin:0}.topbar p{margin:4px 0 0;color:var(--muted)}.user-pill{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);padding:8px 12px;border-radius:12px}.avatar{width:34px;height:34px;border-radius:50%;background:#d9f3ee;color:#087f79;display:grid;place-items:center;font-weight:800}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:0 3px 12px #1b355408}.stat{padding:18px}.stat .label{color:var(--muted);font-size:13px}.stat .value{font-size:28px;font-weight:800;margin:8px 0 3px}.stat .hint{font-size:12px;color:var(--muted)}.panel{padding:20px;margin-top:18px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.panel h3{margin:0;font-size:16px}.section-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.65fr);gap:16px}.quick-actions{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.quick-actions button{padding:14px;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;color:var(--ink);font-weight:700}.quick-actions button span{display:block;color:var(--muted);font-weight:400;font-size:12px;margin-top:4px}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:620px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-weight:700;background:#fbfcfe}td strong{font-size:13px}.actions{display:flex;gap:6px}.small-btn{border:1px solid var(--line);background:#fff;border-radius:7px;padding:6px 9px;font-size:12px}.empty{text-align:center;padding:34px;color:var(--muted)}.content-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px}.content-head h2{margin:0;font-size:21px}.content-head p{margin:4px 0 0;color:var(--muted)}.content-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(280px,.7fr);gap:16px}.form-panel{align-self:start}.form-panel h3{margin-bottom:10px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.form-grid .field.full-span{grid-column:1/-1}.status{display:inline-block;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:700;background:#edf3f8;color:#4d6278}.status.active,.status.occupied,.status.completed{background:#e4f6ef;color:#16815d}.status.available,.status.open{background:#fff4df;color:#99640b}.status.maintenance,.status.in_progress{background:#fff0e8;color:#b65c27}.toast{position:fixed;right:20px;bottom:20px;background:#102a43;color:#fff;padding:13px 18px;border-radius:10px;box-shadow:0 8px 30px #102a4333;z-index:20;max-width:360px}.mobile-menu{display:none}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}.content-layout,.section-grid{grid-template-columns:1fr}.main{padding:22px 20px 40px}}
+@media(max-width:700px){.auth-wrap{grid-template-columns:1fr}.auth-brand{display:none}.sidebar{width: min(280px,85vw);transform:translateX(-105%);transition:.2s}.sidebar.open{transform:translateX(0)}.main{margin:0;padding:18px 14px 36px}.mobile-menu{display:inline-flex}.topbar h1{font-size:21px}.user-pill .user-name{display:none}.grid{gap:9px}.stat{padding:14px}.stat .value{font-size:23px}.form-grid{grid-template-columns:1fr}.form-grid .field.full-span{grid-column:auto}.content-head{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<div id="auth" class="auth-wrap">
+ <section class="auth-brand"><div class="brand-mark">H</div><h1>Manage your rentals with confidence.</h1><p>One clear workspace for properties, tenants, rent collection, expenses and maintenance.</p><p style="font-size:12px;margin-top:36px">MYHOUSEMANAGER · RENTAL OPERATIONS</p></section>
+ <section class="auth-card">
+  <div class="brand-mark" style="margin-bottom:22px">H</div>
+  <div id="loginBox"><h2>Welcome back</h2><p class="muted">Sign in to manage your rental portfolio.</p>
+   <form id="loginForm"><div class="field"><label>Email address</label><input name="email" type="email" required autocomplete="email"></div><div class="field"><label>Password</label><input name="password" type="password" required autocomplete="current-password"></div><button class="btn primary full" type="submit">Sign in</button></form>
+   <p class="muted" style="text-align:center;margin-top:18px">New to MyHouseManager? <button class="link-btn" id="showSignup">Create an account</button></p>
+  </div>
+  <div id="signupBox" class="hidden"><h2>Create your account</h2><p class="muted">Set up your rental portfolio.</p>
+   <form id="signupForm"><div class="field"><label>Your full name</label><input name="full_name" required></div><div class="field"><label>Portfolio / business name</label><input name="organization_name" required placeholder="e.g. Simiyu Properties"></div><div class="field"><label>Email address</label><input name="email" type="email" required></div><div class="field"><label>Password (at least 8 characters)</label><input name="password" type="password" minlength="8" required></div><button class="btn primary full" type="submit">Create rental account</button></form>
+   <p class="muted" style="text-align:center;margin-top:18px">Already registered? <button class="link-btn" id="showLogin">Sign in</button></p>
+  </div>
+  <p id="authMessage" class="muted" role="status"></p>
+ </section>
+</div>
+<div id="app" class="app hidden">
+ <aside class="sidebar" id="sidebar">
+  <div class="side-brand"><div class="brand-mark">H</div><div><strong>MyHouseManager</strong><small>Rental management</small></div></div>
+  <div class="nav-label">WORKSPACE</div>
+  <button class="nav-btn active" data-page="overview"><span class="ico">▦</span>Overview</button>
+  <button class="nav-btn" data-page="properties"><span class="ico">⌂</span>Properties & units</button>
+  <button class="nav-btn" data-page="tenants"><span class="ico">♙</span>Tenants</button>
+  <button class="nav-btn" data-page="leases"><span class="ico">▤</span>Leases</button>
+  <button class="nav-btn" data-page="payments"><span class="ico">KSh</span>Rent payments</button>
+  <button class="nav-btn" data-page="expenses"><span class="ico">↗</span>Expenses</button>
+  <button class="nav-btn" data-page="maintenance"><span class="ico">⚒</span>Maintenance</button>
+  <div class="side-bottom"><button class="nav-btn" data-page="settings"><span class="ico">⚙</span>Account settings</button><button class="nav-btn" id="logoutBtn"><span class="ico">⇥</span>Sign out</button></div>
+ </aside>
+ <main class="main">
+  <header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="btn light mobile-menu" id="menuBtn">☰</button><div><h1 id="pageTitle">Overview</h1><p id="pageSubtitle">Your rental portfolio at a glance.</p></div></div><div class="user-pill"><div class="avatar" id="userInitial">U</div><div class="user-name"><strong id="userName">Account</strong><div class="muted" style="font-size:11px" id="orgName">Portfolio</div></div></div></header>
+  <div id="pageContent"></div>
+ </main>
+</div>
+<div id="toast" class="toast hidden"></div>
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.57.0';
+const SUPABASE_URL='https://ncovltxmkllzkwcdjnna.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_xu2JzUB62qLrmqnJULwSUw_KzbWfeRa';
+const sb=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const $=s=>document.querySelector(s);
+const state={user:null,org:null,profile:null,page:'overview',data:{properties:[],units:[],tenants:[],leases:[],payments:[],expenses:[],maintenance_requests:[]},editing:null};
+const configs={
+ properties:{title:'Properties & units',subtitle:'Manage buildings, rental units and occupancy.',table:'properties',fields:[['name','Property name','text',true],['address','Location / address','text'],['property_type','Property type','select',true,['Residential','Commercial','Mixed use']],['notes','Notes','textarea']]},
+ units:{title:'Units',subtitle:'Add rooms, apartments and their monthly rent.',table:'units',fields:[['property_id','Property','select',true,'properties'],['unit_number','Unit / house number','text',true],['bedrooms','Bedrooms','number',true],['monthly_rent','Monthly rent (KSh)','number',true],['status','Status','select',true,['available','occupied','maintenance']]]},
+ tenants:{title:'Tenants',subtitle:'Keep tenant contacts and identification details.',table:'tenants',fields:[['full_name','Full name','text',true],['phone','Phone number','tel',true],['email','Email','email'],['national_id','National ID','text'],['emergency_contact','Emergency contact','text'],['notes','Notes','textarea']]},
+ leases:{title:'Leases',subtitle:'Assign tenants to units and record lease terms.',table:'leases',fields:[['unit_id','Unit','select',true,'units'],['tenant_id','Tenant','select',true,'tenants'],['start_date','Start date','date',true],['end_date','End date','date'],['monthly_rent','Monthly rent (KSh)','number',true],['deposit','Deposit (KSh)','number'],['status','Status','select',true,['active','ended']]]},
+ payments:{title:'Rent payments',subtitle:'Record collections and track rent income.',table:'payments',fields:[['lease_id','Tenant / unit lease','select',true,'leases'],['amount','Amount received (KSh)','number',true],['paid_on','Payment date','date',true],['method','Payment method','select',true,['M-Pesa','Bank','Cash','Other']],['reference','M-Pesa / bank reference','text'],['receipt_no','Receipt number','text'],['notes','Notes','textarea']]},
+ expenses:{title:'Expenses',subtitle:'Track property costs and operating expenses.',table:'expenses',fields:[['property_id','Property','select',false,'properties'],['category','Expense category','select',true,['Repairs','Water','Electricity','Security','Cleaning','Management','Other']],['amount','Amount (KSh)','number',true],['incurred_on','Date','date',true],['description','Description','textarea']]},
+ maintenance:{title:'Maintenance',subtitle:'Record repair requests and follow their progress.',table:'maintenance_requests',fields:[['property_id','Property','select',true,'properties'],['unit_id','Unit','select',false,'units'],['tenant_id','Tenant','select',false,'tenants'],['title','Issue / repair title','text',true],['description','Description','textarea'],['priority','Priority','select',true,['low','normal','high','urgent']],['status','Status','select',true,['open','in_progress','completed']],['cost','Repair cost (KSh)','number']]}
+};
+const money=n=>'KSh '+Number(n||0).toLocaleString('en-KE',{maximumFractionDigits:2});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),3500)}
+function authMessage(msg){$('#authMessage').textContent=msg}
+function showAuth(){ $('#auth').classList.remove('hidden');$('#app').classList.add('hidden')}
+function showApp(){ $('#auth').classList.add('hidden');$('#app').classList.remove('hidden')}
+function statusTag(v){return '<span class="status '+esc(v)+'">'+esc((v||'').replace('_',' '))+'</span>'}
+function rows(name){return state.data[name]||[]}
+async function loadAll(){
+ const names=Object.keys(state.data);
+ for(const name of names){const {data,error}=await sb.from(name).select('*').order('created_at',{ascending:false}).limit(500);if(error)throw error;state.data[name]=data||[]}
+ const {data:mem,error:me}=await sb.from('org_members').select('organization_id,role').eq('user_id',state.user.id).limit(1).single();if(me)throw me;
+ const {data:org,error:oe}=await sb.from('organizations').select('id,name').eq('id',mem.organization_id).single();if(oe)throw oe;
+ state.org=org;state.role=mem.role;
+ const {data:profile}=await sb.from('profiles').select('full_name').eq('id',state.user.id).single();state.profile=profile;
+ $('#userName').textContent=profile?.full_name||state.user.email;$('#userInitial').textContent=(profile?.full_name||state.user.email||'U').slice(0,1).toUpperCase();$('#orgName').textContent=org.name;
+}
+function fmtDate(v){if(!v)return '—';return new Date(v+'T00:00:00').toLocaleDateString('en-KE',{day:'numeric',month:'short',year:'numeric'})}
+function overview(){
+ const occupied=rows('units').filter(x=>x.status==='occupied').length;
+ const available=rows('units').filter(x=>x.status==='available').length;
+ const active=rows('leases').filter(x=>x.status==='active');
+ const month=new Date().toISOString().slice(0,7);
+ const collected=rows('payments').filter(x=>(x.paid_on||'').slice(0,7)===month).reduce((a,x)=>a+Number(x.amount),0);
+ const costs=rows('expenses').filter(x=>(x.incurred_on||'').slice(0,7)===month).reduce((a,x)=>a+Number(x.amount),0);
+ const recent=[...rows('payments')].sort((a,b)=>(b.paid_on||'').localeCompare(a.paid_on||'')).slice(0,5);
+ return `<div class="grid">
+ <div class="stat"><div class="label">Properties</div><div class="value">${rows('properties').length}</div><div class="hint">Buildings / sites</div></div>
+ <div class="stat"><div class="label">Rental units</div><div class="value">${rows('units').length}</div><div class="hint">${occupied} occupied · ${available} available</div></div>
+ <div class="stat"><div class="label">Active leases</div><div class="value">${active.length}</div><div class="hint">Current tenant agreements</div></div>
+ <div class="stat"><div class="label">Tenants</div><div class="value">${rows('tenants').length}</div><div class="hint">Registered tenants</div></div>
+ </div>
+ <div class="grid" style="margin-top:15px">
+ <div class="stat"><div class="label">Collected this month</div><div class="value" style="font-size:23px">${money(collected)}</div><div class="hint">Recorded rent receipts</div></div>
+ <div class="stat"><div class="label">Expenses this month</div><div class="value" style="font-size:23px">${money(costs)}</div><div class="hint">Recorded operating costs</div></div>
+ <div class="stat"><div class="label">Net cash recorded</div><div class="value" style="font-size:23px">${money(collected-costs)}</div><div class="hint">Collections less expenses</div></div>
+ <div class="stat"><div class="label">Open maintenance</div><div class="value">${rows('maintenance_requests').filter(x=>x.status!=='completed').length}</div><div class="hint">Repairs needing attention</div></div>
+ </div>
+ <div class="section-grid"><section class="panel"><div class="panel-head"><h3>Recent rent payments</h3><button class="small-btn" data-go="payments">View all</button></div>${recent.length?tableHtml('payments',recent):'<div class="empty">No rent payments recorded yet.</div>'}</section>
+ <section class="panel"><div class="panel-head"><h3>Quick actions</h3></div><div class="quick-actions"><button data-go="properties">＋ Add property<span>Create a building or site</span></button><button data-go="tenants">＋ Register tenant<span>Save tenant details</span></button><button data-go="leases">＋ Create lease<span>Assign a unit to a tenant</span></button><button data-go="payments">＋ Record payment<span>Issue a payment record</span></button></div></section></div>`;
+}
+function labelFor(table,row){
+ if(table==='properties')return row.name;
+ if(table==='units')return (rows('properties').find(x=>x.id===row.property_id)?.name||'Property')+' · '+row.unit_number;
+ if(table==='tenants')return row.full_name;
+ if(table==='leases')return (rows('tenants').find(x=>x.id===row.tenant_id)?.full_name||'Tenant')+' · '+(rows('units').find(x=>x.id===row.unit_id)?.unit_number||'Unit');
+ return row.title||row.category||row.receipt_no||'Record';
+}
+function tableHtml(table,list){
+ if(!list.length)return '<div class="empty">No records yet.</div>';
+ const cols={
+ properties:[['Property','name'],['Location','address'],['Type','property_type']],
+ units:[['Unit','unit_number'],['Bedrooms','bedrooms'],['Rent / month','monthly_rent'],['Status','status']],
+ tenants:[['Tenant','full_name'],['Phone','phone'],['Email','email']],
+ leases:[['Tenant','tenant_id'],['Unit','unit_id'],['Start','start_date'],['Monthly rent','monthly_rent'],['Status','status']],
+ payments:[['Payment','receipt_no'],['Lease','lease_id'],['Amount','amount'],['Date','paid_on'],['Method','method']],
+ expenses:[['Category','category'],['Amount','amount'],['Date','incurred_on'],['Property','property_id']],
+ maintenance_requests:[['Issue','title'],['Property','property_id'],['Priority','priority'],['Status','status'],['Cost','cost']]
+ }[table]||[];
+ const val=(r,k)=>{
+  if(k==='tenant_id')return table==='leases'?(rows('tenants').find(x=>x.id===r[k])?.full_name||'—'):(rows('tenants').find(x=>x.id===r[k])?.full_name||'—');
+  if(k==='unit_id')return rows('units').find(x=>x.id===r[k])?.unit_number||'—';
+  if(k==='property_id')return rows('properties').find(x=>x.id===r[k])?.name||'—';
+  if(k==='lease_id'){const l=rows('leases').find(x=>x.id===r[k]);return l?(rows('tenants').find(x=>x.id===l.tenant_id)?.full_name||'Lease'):'—'}
+  if(k==='monthly_rent'||k==='amount'||k==='cost')return money(r[k]);
+  if(k==='status'||k==='priority')return statusTag(r[k]);
+  if(k.endsWith('_date')||k==='paid_on'||k==='incurred_on'||k==='start_date')return fmtDate(r[k]);
+  return esc(r[k]||'—');
+ };
+ return '<div class="table-wrap"><table><thead><tr>'+cols.map(c=>'<th>'+c[0]+'</th>').join('')+'<th>Actions</th></tr></thead><tbody>'+list.map(r=>'<tr>'+cols.map(c=>'<td>'+val(r,c[1])+'</td>').join('')+'<td><div class="actions"><button class="small-btn" data-edit="'+table+'" data-id="'+r.id+'">Edit</button><button class="small-btn" data-delete="'+table+'" data-id="'+r.id+'">Delete</button></div></td></tr>').join('')+'</tbody></table></div>';
+}
+function fieldHtml(field){
+ const [name,label,type,required,options]=field;let control='';
+ if(type==='select'){
+  let opts=[];
+  if(Array.isArray(options))opts=options.map(x=>[x,x]);
+  else if(options==='properties')opts=rows('properties').map(x=>[x.id,x.name]);
+  else if(options==='units')opts=rows('units').map(x=>[x.id,x.unit_number+' · '+(rows('properties').find(p=>p.id===x.property_id)?.name||'')]);
+  else if(options==='tenants')opts=rows('tenants').map(x=>[x.id,x.full_name]);
+  else if(options==='leases')opts=rows('leases').filter(x=>x.status==='active').map(x=>[x.id,(rows('tenants').find(t=>t.id===x.tenant_id)?.full_name||'Tenant')+' · '+(rows('units').find(u=>u.id===x.unit_id)?.unit_number||'Unit')]);
+  control='<select name="'+name+'" '+(required?'required':'')+'><option value="">Select...</option>'+opts.map(o=>'<option value="'+esc(o[0])+'">'+esc(o[1])+'</option>').join('')+'</select>';
+ }else if(type==='textarea')control='<textarea name="'+name+'" rows="3"></textarea>';
+ else control='<input name="'+name+'" type="'+type+'" '+(required?'required':'')+(type==='number'?' min="0" step="0.01"':'')+'>';
+ return '<div class="field '+(type==='textarea'?'full-span':'')+'"><label>'+label+'</label>'+control+'</div>';
+}
+function renderSection(key){
+ const cfg=configs[key];let table=cfg.table;let list=rows(table);
+ $('#pageTitle').textContent=cfg.title;$('#pageSubtitle').textContent=cfg.subtitle;
+ let body=key==='properties'?'<div class="panel"><div class="panel-head"><h3>Properties</h3><span class="muted">'+list.length+' total</span></div>'+tableHtml('properties',list)+'</div>':
+ key==='tenants'?'<div class="panel"><div class="panel-head"><h3>Tenant directory</h3><span class="muted">'+list.length+' total</span></div>'+tableHtml('tenants',list)+'</div>':
+ key==='leases'?'<div class="panel"><div class="panel-head"><h3>Lease register</h3><span class="muted">'+list.length+' total</span></div>'+tableHtml('leases',list)+'</div>':
+ key==='payments'?'<div class="panel"><div class="panel-head"><h3>Payment history</h3><span class="muted">'+list.length+' total</span></div>'+tableHtml('payments',list)+'</div>':
+ key==='expenses'?'<div class="panel"><div class="panel-head"><h3>Expense register</h3><span class="muted">'+list.length+' total</span></div>'+tableHtml('expenses',list)+'</div>':
+ '<div class="panel"><div class="panel-head"><h3>Repair register</h3><span class="muted">'+list.length+' total</span></div>'+tableHtml('maintenance_requests',list)+'</div>';
+ if(key==='properties')body+='<div class="panel"><div class="panel-head"><h3>Rental units</h3><span class="muted">'+rows('units').length+' total</span></div>'+tableHtml('units',rows('units'))+'</div>';
+ if(key==='properties')body+='<div class="panel form-panel"><h3>Add a rental unit</h3><form id="unitForm"><div class="form-grid">'+configs.units.fields.map(fieldHtml).join('')+'</div><button class="btn primary" type="submit">Save unit</button></form></div>';
+ const form='<section class="panel form-panel"><h3 id="formTitle">Add new record</h3><form id="recordForm"><input type="hidden" name="id"><div class="form-grid">'+cfg.fields.map(fieldHtml).join('')+'</div><div style="display:flex;gap:8px;align-items:center"><button class="btn primary" type="submit" id="saveBtn">Save record</button><button class="btn light hidden" type="button" id="cancelEdit">Cancel</button></div></form></section>';
+ $('#pageContent').innerHTML='<div class="content-layout"><div>'+body+'</div>'+form+'</div>';
+ $('#recordForm').addEventListener('submit',e=>saveRecord(e,cfg.table));
+ if($('#unitForm'))$('#unitForm').addEventListener('submit',e=>saveRecord(e,'units'));
+ $('#cancelEdit').addEventListener('click',()=>{state.editing=null;renderSection(key)});
+}
+async function saveRecord(e,table){
+ e.preventDefault();const form=e.currentTarget;const fd=new FormData(form);const obj={};
+ for(const [k,v] of fd.entries()){if(k==='id'){if(v)obj.id=v;continue}if(v!=='')obj[k]=v}
+ if(table!=='properties'&&table!=='tenants')obj.organization_id=state.org.id;
+ if(table==='properties'||table==='tenants')obj.organization_id=state.org.id;
+ ['bedrooms','monthly_rent','deposit','amount','cost'].forEach(k=>{if(obj[k]!==undefined)obj[k]=Number(obj[k])});
+ try{const {error}=obj.id?await sb.from(table).update(obj).eq('id',obj.id):await sb.from(table).insert(obj);if(error)throw error;
+ if(table==='leases'&&obj.status==='active'&&obj.unit_id)await sb.from('units').update({status:'occupied'}).eq('id',obj.unit_id);
+ await loadAll();toast('Record saved successfully.');renderPage(state.page);
+ }catch(err){toast(err.message||'Could not save record.')}
+}
+async function deleteRecord(table,id){
+ if(!confirm('Delete this record? This action cannot be undone.'))return;
+ try{const {error}=await sb.from(table).delete().eq('id',id);if(error)throw error;await loadAll();toast('Record deleted.');renderPage(state.page)}catch(e){toast(e.message)}
+}
+function editRecord(table,id){
+ const row=rows(table).find(x=>x.id===id);if(!row)return;
+ let section=table==='maintenance_requests'?'maintenance':table;
+ if(table==='units')section='properties';
+ state.page=section;renderPage(section);
+ const form=section==='properties'&&table==='units'?$('#unitForm'):$('#recordForm');
+ if(!form)return;
+ for(const [k,v] of Object.entries(row)){const el=form.elements.namedItem(k);if(el)el.value=v??''}
+ const idEl=form.elements.namedItem('id');if(idEl)idEl.value=row.id;
+ const title=form.querySelector('h3');if(title)title.textContent='Edit record';
+ const cancel=$('#cancelEdit');if(cancel)cancel.classList.remove('hidden');
+ form.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function renderPage(key){
+ state.page=key;document.querySelectorAll('.nav-btn[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===key));
+ if(key==='overview'){$('#pageTitle').textContent='Overview';$('#pageSubtitle').textContent='Your rental portfolio at a glance.';$('#pageContent').innerHTML=overview()}
+ else if(configs[key])renderSection(key);
+ else if(key==='settings'){$('#pageTitle').textContent='Account settings';$('#pageSubtitle').textContent='Your rental portfolio profile.';$('#pageContent').innerHTML='<section class="panel" style="max-width:620px"><h3>Portfolio details</h3><div class="field"><label>Portfolio name</label><input id="orgEdit" value="'+esc(state.org.name)+'"></div><button class="btn primary" id="saveOrg">Save portfolio name</button><p class="muted" style="margin-top:18px">Signed in as '+esc(state.user.email)+' · Role: '+esc(state.role)+'</p></section>';$('#saveOrg').onclick=async()=>{const {error}=await sb.from('organizations').update({name:$('#orgEdit').value}).eq('id',state.org.id);if(error)toast(error.message);else{await loadAll();toast('Portfolio updated.')}}}
+}
+async function startSession(user){
+ state.user=user;try{await loadAll();showApp();renderPage('overview')}catch(e){showAuth();authMessage(e.message)}
+}
+$('#showSignup').onclick=()=>{$('#loginBox').classList.add('hidden');$('#signupBox').classList.remove('hidden');authMessage('')};
+$('#showLogin').onclick=()=>{$('#signupBox').classList.add('hidden');$('#loginBox').classList.remove('hidden');authMessage('')};
+$('#loginForm').addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.currentTarget);const {data,error}=await sb.auth.signInWithPassword({email:f.get('email'),password:f.get('password')});if(error)authMessage(error.message);else await startSession(data.user)});
+$('#signupForm').addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.currentTarget);authMessage('Creating your account...');const {data,error}=await sb.auth.signUp({email:f.get('email'),password:f.get('password'),options:{data:{full_name:f.get('full_name'),organization_name:f.get('organization_name')}}});if(error){authMessage(error.message);return}if(data.session)await startSession(data.user);else authMessage('Account created. Check your email to confirm registration, then sign in.')});
+$('#logoutBtn').onclick=async()=>{await sb.auth.signOut();state.user=null;showAuth()};
+$('#menuBtn').onclick=()=>$('#sidebar').classList.toggle('open');
+document.addEventListener('click',e=>{
+ const nav=e.target.closest('[data-page]');if(nav){renderPage(nav.dataset.page);$('#sidebar').classList.remove('open')}
+ const go=e.target.closest('[data-go]');if(go)renderPage(go.dataset.go);
+ const del=e.target.closest('[data-delete]');if(del)deleteRecord(del.dataset.delete,del.dataset.id);
+ const edit=e.target.closest('[data-edit]');if(edit)editRecord(edit.dataset.edit,edit.dataset.id);
+});
+sb.auth.onAuthStateChange((_event,session)=>{if(session?.user&&!state.user)startSession(session.user);if(!session){state.user=null;showAuth()}});
+const {data:{session}}=await sb.auth.getSession();if(session?.user)await startSession(session.user);else showAuth();
+</script>
+</body></html>
