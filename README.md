@@ -4,6 +4,10 @@ A standalone, mobile-friendly rental management application. It is independent o
 
 ## Current MVP
 - Supabase email/password sign-up and sign-in
+- Separate Developer Portal with platform dashboard and landlord account controls
+- Developer-only access provisioned in the database; public sign-up cannot grant developer access
+- Developer can suspend/reactivate landlord portfolios
+- Suspended portfolios are blocked from rental record changes by database triggers
 - Automatic creation of a private rental portfolio when an owner signs up
 - Portfolio isolation using Row Level Security (RLS)
 - Properties and rental units
@@ -14,6 +18,11 @@ A standalone, mobile-friendly rental management application. It is independent o
 - Maintenance register
 - Overview dashboard with portfolio counts and monthly recorded collections/costs
 - Add, edit and delete records
+
+## Developer login
+The developer role is assigned to the platform operator's existing Supabase Auth account. Sign in through the normal login form using that account's email and password; the app routes authorized developers to the Developer Portal automatically. Do not create a public developer sign-up form or expose service-role credentials in the browser.
+
+The Developer Portal currently provides portfolio counts, a landlord account list, and suspend/reactivate controls. It does not expose tenant or payment records to the developer dashboard.
 
 ## Backend
 - Supabase URL: `https://ncovltxmkllzkwcdjnna.supabase.co`
