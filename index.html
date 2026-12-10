@@ -7,7 +7,7 @@
 :root{--navy:#102a43;--navy2:#173f5f;--teal:#18a999;--bg:#f3f6fa;--ink:#172b4d;--muted:#68788d;--line:#e4eaf1;--white:#fff;--red:#c2414b;--amber:#a66b12}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}
 .auth-wrap{min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr;background:#fff}.auth-brand{background:linear-gradient(145deg,#102a43,#1d5570);color:#fff;padding:8vw;display:flex;flex-direction:column;justify-content:center}.brand-mark{width:52px;height:52px;border-radius:16px;background:#18a999;display:grid;place-items:center;font-weight:900;font-size:24px}.auth-brand h1{font-size:clamp(34px,5vw,58px);line-height:1.05;margin:28px 0 16px}.auth-brand p{color:#c9d9e6;max-width:420px;font-size:17px}.auth-card{width:min(430px,calc(100% - 40px));margin:auto;padding:34px 0}.auth-card h2{font-size:28px;margin:0 0 8px}.muted{color:var(--muted)}.field{display:grid;gap:6px;margin:14px 0}.field label{font-size:13px;font-weight:700;color:#43556d}.field input,.field select,.field textarea{width:100%;border:1px solid #d8e0e9;border-radius:10px;padding:12px;background:#fff;color:var(--ink);outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px #18a99920}.btn{border:0;border-radius:10px;padding:11px 16px;background:var(--navy);color:#fff;font-weight:700}.btn:hover{filter:brightness(1.1)}.btn.primary{background:var(--teal)}.btn.light{background:#eaf3f5;color:var(--navy)}.btn.danger{background:#fff0f0;color:var(--red)}.btn.full{width:100%;margin-top:12px}.link-btn{border:0;background:none;color:#087f79;font-weight:700;padding:8px}
-.app{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:252px;background:var(--navy);color:#fff;padding:22px 15px;display:flex;flex-direction:column;z-index:5}.side-brand{display:flex;gap:11px;align-items:center;padding:4px 9px 24px}.side-brand .brand-mark{width:40px;height:40px;border-radius:12px;font-size:19px}.side-brand strong{display:block;font-size:15px}.side-brand small{color:#a9c0d1}.nav-label{font-size:10px;letter-spacing:1.4px;color:#8ba6ba;padding:12px 12px 7px}.nav-btn{display:flex;gap:12px;align-items:center;width:100%;border:0;background:transparent;color:#c5d4df;padding:12px;border-radius:9px;text-align:left;margin:2px 0}.nav-btn:hover,.nav-btn.active{background:#ffffff18;color:#fff}.nav-btn .ico{width:20px;text-align:center}.side-bottom{margin-top:auto;border-top:1px solid #ffffff22;padding-top:15px}.main{margin-left:252px;padding:26px 32px 48px;max-width:1600px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px}.topbar h1{font-size:25px;margin:0}.topbar p{margin:4px 0 0;color:var(--muted)}.user-pill{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);padding:8px 12px;border-radius:12px}.avatar{width:34px;height:34px;border-radius:50%;background:#d9f3ee;color:#087f79;display:grid;place-items:center;font-weight:800}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:0 3px 12px #1b355408}.stat{padding:18px}.stat .label{color:var(--muted);font-size:13px}.stat .value{font-size:28px;font-weight:800;margin:8px 0 3px}.stat .hint{font-size:12px;color:var(--muted)}.panel{padding:20px;margin-top:18px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.panel h3{margin:0;font-size:16px}.section-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.65fr);gap:16px}.quick-actions{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.quick-actions button{padding:14px;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;color:var(--ink);font-weight:700}.quick-actions button span{display:block;color:var(--muted);font-weight:400;font-size:12px;margin-top:4px}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:620px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-weight:700;background:#fbfcfe}td strong{font-size:13px}.actions{display:flex;gap:6px}.small-btn{border:1px solid var(--line);background:#fff;border-radius:7px;padding:6px 9px;font-size:12px}.empty{text-align:center;padding:34px;color:var(--muted)}.content-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px}.content-head h2{margin:0;font-size:21px}.content-head p{margin:4px 0 0;color:var(--muted)}.content-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(280px,.7fr);gap:16px}.form-panel{align-self:start}.form-panel h3{margin-bottom:10px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.form-grid .field.full-span{grid-column:1/-1}.status{display:inline-block;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:700;background:#edf3f8;color:#4d6278}.status.active,.status.occupied,.status.completed{background:#e4f6ef;color:#16815d}.status.available,.status.open{background:#fff4df;color:#99640b}.status.maintenance,.status.in_progress{background:#fff0e8;color:#b65c27}.toast{position:fixed;right:20px;bottom:20px;background:#102a43;color:#fff;padding:13px 18px;border-radius:10px;box-shadow:0 8px 30px #102a4333;z-index:20;max-width:360px}.mobile-menu{display:none}
+.app{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:252px;background:var(--navy);color:#fff;padding:22px 15px;display:flex;flex-direction:column;z-index:5}.side-brand{display:flex;gap:11px;align-items:center;padding:4px 9px 24px}.side-brand .brand-mark{width:40px;height:40px;border-radius:12px;font-size:19px}.side-brand strong{display:block;font-size:15px}.side-brand small{color:#a9c0d1}.nav-label{font-size:10px;letter-spacing:1.4px;color:#8ba6ba;padding:12px 12px 7px}.nav-btn{display:flex;gap:12px;align-items:center;width:100%;border:0;background:transparent;color:#c5d4df;padding:12px;border-radius:9px;text-align:left;margin:2px 0}.nav-btn:hover,.nav-btn.active{background:#ffffff18;color:#fff}.nav-btn .ico{width:20px;text-align:center}.side-bottom{margin-top:auto;border-top:1px solid #ffffff22;padding-top:15px}.main{margin-left:252px;padding:26px 32px 48px;max-width:1600px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px}.topbar h1{font-size:25px;margin:0}.topbar p{margin:4px 0 0;color:var(--muted)}.user-pill{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);padding:8px 12px;border-radius:12px}.avatar{width:34px;height:34px;border-radius:50%;background:#d9f3ee;color:#087f79;display:grid;place-items:center;font-weight:800}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:0 3px 12px #1b355408}.stat{padding:18px}.stat .label{color:var(--muted);font-size:13px}.stat .value{font-size:28px;font-weight:800;margin:8px 0 3px}.stat .hint{font-size:12px;color:var(--muted)}.panel{padding:20px;margin-top:18px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.panel h3{margin:0;font-size:16px}.section-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.65fr);gap:16px}.quick-actions{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.quick-actions button{padding:14px;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;color:var(--ink);font-weight:700}.quick-actions button span{display:block;color:var(--muted);font-weight:400;font-size:12px;margin-top:4px}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:620px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-weight:700;background:#fbfcfe}td strong{font-size:13px}.actions{display:flex;gap:6px}.small-btn{border:1px solid var(--line);background:#fff;border-radius:7px;padding:6px 9px;font-size:12px}.empty{text-align:center;padding:34px;color:var(--muted)}.content-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px}.content-head h2{margin:0;font-size:21px}.content-head p{margin:4px 0 0;color:var(--muted)}.content-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(280px,.7fr);gap:16px}.form-panel{align-self:start}.form-panel h3{margin-bottom:10px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.form-grid .field.full-span{grid-column:1/-1}.status{display:inline-block;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:700;background:#edf3f8;color:#4d6278}.status.active,.status.occupied,.status.completed{background:#e4f6ef;color:#16815d}.status.available,.status.open{background:#fff4df;color:#99640b}.status.maintenance,.status.in_progress{background:#fff0e8;color:#b65c27}.status.suspended{background:#fff0f0;color:#b4232c}.dev-intro{background:linear-gradient(120deg,#102a43,#1d5570);color:#fff;border-radius:16px;padding:24px;margin-bottom:18px}.dev-intro p{color:#d2e1ea;margin:6px 0 0}.dev-actions{display:flex;gap:8px;flex-wrap:wrap}.dev-table button{white-space:nowrap}.toast{position:fixed;right:20px;bottom:20px;background:#102a43;color:#fff;padding:13px 18px;border-radius:10px;box-shadow:0 8px 30px #102a4333;z-index:20;max-width:360px}.mobile-menu{display:none}
 @media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}.content-layout,.section-grid{grid-template-columns:1fr}.main{padding:22px 20px 40px}}
 @media(max-width:700px){.auth-wrap{grid-template-columns:1fr}.auth-brand{display:none}.sidebar{width: min(280px,85vw);transform:translateX(-105%);transition:.2s}.sidebar.open{transform:translateX(0)}.main{margin:0;padding:18px 14px 36px}.mobile-menu{display:inline-flex}.topbar h1{font-size:21px}.user-pill .user-name{display:none}.grid{gap:9px}.stat{padding:14px}.stat .value{font-size:23px}.form-grid{grid-template-columns:1fr}.form-grid .field.full-span{grid-column:auto}.content-head{align-items:flex-start;flex-direction:column}}
 </style>
@@ -53,7 +53,7 @@ const SUPABASE_URL='https://ncovltxmkllzkwcdjnna.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_xu2JzUB62qLrmqnJULwSUw_KzbWfeRa';
 const sb=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 const $=s=>document.querySelector(s);
-const state={user:null,org:null,profile:null,page:'overview',data:{properties:[],units:[],tenants:[],leases:[],payments:[],expenses:[],maintenance_requests:[]},editing:null};
+const state={user:null,org:null,profile:null,page:'overview',isDeveloper:false,organizations:[],organizationStatuses:[],members:[],data:{properties:[],units:[],tenants:[],leases:[],payments:[],expenses:[],maintenance_requests:[]},editing:null};
 const configs={
  properties:{title:'Properties & units',subtitle:'Manage buildings, rental units and occupancy.',table:'properties',fields:[['name','Property name','text',true],['address','Location / address','text'],['property_type','Property type','select',true,['Residential','Commercial','Mixed use']],['notes','Notes','textarea']]},
  units:{title:'Units',subtitle:'Add rooms, apartments and their monthly rent.',table:'units',fields:[['property_id','Property','select',true,'properties'],['unit_number','Unit / house number','text',true],['bedrooms','Bedrooms','number',true],['monthly_rent','Monthly rent (KSh)','number',true],['status','Status','select',true,['available','occupied','maintenance']]]},
@@ -72,13 +72,72 @@ function showApp(){ $('#auth').classList.add('hidden');$('#app').classList.remov
 function statusTag(v){return '<span class="status '+esc(v)+'">'+esc((v||'').replace('_',' '))+'</span>'}
 function rows(name){return state.data[name]||[]}
 async function loadAll(){
- const names=Object.keys(state.data);
- for(const name of names){const {data,error}=await sb.from(name).select('*').order('created_at',{ascending:false}).limit(500);if(error)throw error;state.data[name]=data||[]}
  const {data:mem,error:me}=await sb.from('org_members').select('organization_id,role').eq('user_id',state.user.id).limit(1).single();if(me)throw me;
  const {data:org,error:oe}=await sb.from('organizations').select('id,name').eq('id',mem.organization_id).single();if(oe)throw oe;
+ const {data:orgStatus,error:se}=await sb.from('platform_organization_status').select('status,reason').eq('organization_id',org.id).maybeSingle();if(se)throw se;
+ if(orgStatus?.status==='suspended')throw new Error('This rental portfolio is suspended. Please contact MyHouseManager support.');
  state.org=org;state.role=mem.role;
+ const names=Object.keys(state.data);
+ for(const name of names){const {data,error}=await sb.from(name).select('*').order('created_at',{ascending:false}).limit(500);if(error)throw error;state.data[name]=data||[]}
  const {data:profile}=await sb.from('profiles').select('full_name').eq('id',state.user.id).single();state.profile=profile;
  $('#userName').textContent=profile?.full_name||state.user.email;$('#userInitial').textContent=(profile?.full_name||state.user.email||'U').slice(0,1).toUpperCase();$('#orgName').textContent=org.name;
+}
+async function loadDeveloperData(){
+ const [orgs,statuses,members]=await Promise.all([
+  sb.from('organizations').select('id,name,created_at,created_by').order('created_at',{ascending:false}).limit(1000),
+  sb.from('platform_organization_status').select('organization_id,status,reason,updated_at'),
+  sb.from('org_members').select('organization_id,user_id,role')
+ ]);
+ if(orgs.error)throw orgs.error;if(statuses.error)throw statuses.error;if(members.error)throw members.error;
+ state.organizations=orgs.data||[];state.organizationStatuses=statuses.data||[];state.members=members.data||[];
+ $('#userName').textContent=state.profile?.full_name||state.user.email;
+ $('#userInitial').textContent=(state.profile?.full_name||state.user.email||'D').slice(0,1).toUpperCase();
+ $('#orgName').textContent='Platform developer';
+}
+function renderDeveloperShell(){
+ $('#sidebar').innerHTML=`<div class="side-brand"><div class="brand-mark">H</div><div><strong>MyHouseManager</strong><small>Developer control</small></div></div>
+ <div class="nav-label">PLATFORM</div>
+ <button class="nav-btn active" data-devpage="developer-overview"><span class="ico">▦</span>Overview</button>
+ <button class="nav-btn" data-devpage="developer-landlords"><span class="ico">♙</span>Landlord accounts</button>
+ <div class="side-bottom"><div class="nav-label">SYSTEM</div><button class="nav-btn" data-devpage="developer-settings"><span class="ico">⚙</span>Developer settings</button><button class="nav-btn" id="logoutBtn"><span class="ico">⇥</span>Sign out</button></div>`;
+ $('#menuBtn').classList.remove('hidden');
+ $('#logoutBtn').onclick=async()=>{await sb.auth.signOut();state.user=null;state.isDeveloper=false;showAuth()};
+}
+function developerAccountsTable(list){
+ if(!list.length)return '<div class="empty">No landlord accounts have registered yet.</div>';
+ return '<div class="table-wrap dev-table"><table><thead><tr><th>Portfolio / landlord</th><th>Registered</th><th>Members</th><th>Status</th><th>Action</th></tr></thead><tbody>'+
+ list.map(org=>{
+  const st=state.organizationStatuses.find(x=>x.organization_id===org.id);
+  const status=st?.status||'active';
+  const count=state.members.filter(m=>m.organization_id===org.id).length;
+  return '<tr><td><strong>'+esc(org.name)+'</strong><div class="muted" style="font-size:11px">ID: '+esc(org.id.slice(0,8))+'…</div></td><td>'+fmtDate((org.created_at||'').slice(0,10))+'</td><td>'+count+'</td><td>'+statusTag(status)+'</td><td><button class="small-btn" data-org-status="'+(status==='suspended'?'active':'suspended')+'" data-org-id="'+org.id+'">'+(status==='suspended'?'Reactivate':'Suspend')+'</button></td></tr>';
+ }).join('')+'</tbody></table></div>';
+}
+function renderDeveloperPage(page){
+ state.page=page;renderDeveloperShell();
+ document.querySelectorAll('.nav-btn[data-devpage]').forEach(b=>b.classList.toggle('active',b.dataset.devpage===page));
+ const total=state.organizations.length;
+ const suspended=state.organizationStatuses.filter(x=>x.status==='suspended').length;
+ const active=total-suspended;
+ const ownerCount=state.members.filter(x=>x.role==='owner').length;
+ if(page==='developer-overview'){
+  $('#pageTitle').textContent='Developer dashboard';$('#pageSubtitle').textContent='Monitor and control the MyHouseManager platform.';
+  $('#pageContent').innerHTML='<section class="dev-intro"><h2 style="margin:0">Platform control centre</h2><p>Manage landlord accounts and keep track of platform access.</p></section>'+
+  '<div class="grid"><div class="stat"><div class="label">Registered portfolios</div><div class="value">'+total+'</div><div class="hint">All landlord accounts</div></div><div class="stat"><div class="label">Active portfolios</div><div class="value">'+active+'</div><div class="hint">Accounts allowed to operate</div></div><div class="stat"><div class="label">Suspended portfolios</div><div class="value">'+suspended+'</div><div class="hint">Access currently blocked</div></div><div class="stat"><div class="label">Landlord owners</div><div class="value">'+ownerCount+'</div><div class="hint">Registered owner memberships</div></div></div>'+
+  '<section class="panel"><div class="panel-head"><h3>Recently registered landlord accounts</h3><button class="small-btn" data-devpage="developer-landlords">View all</button></div>'+developerAccountsTable(state.organizations.slice(0,6))+'</section>';
+ }else if(page==='developer-landlords'){
+  $('#pageTitle').textContent='Landlord accounts';$('#pageSubtitle').textContent='Review, activate or suspend rental portfolios.';
+  $('#pageContent').innerHTML='<section class="panel"><div class="panel-head"><h3>All registered portfolios</h3><span class="muted">'+total+' accounts</span></div>'+developerAccountsTable(state.organizations)+'</section>';
+ }else{
+  $('#pageTitle').textContent='Developer settings';$('#pageSubtitle').textContent='Your platform access and account information.';
+  $('#pageContent').innerHTML='<section class="panel" style="max-width:700px"><h3>Developer account</h3><p class="muted">Signed in as '+esc(state.user.email)+'</p><p class="muted">Developer permissions are assigned securely by the platform database. Public landlord registration cannot grant developer access.</p><div class="status active">Developer access enabled</div></section>';
+ }
+}
+async function setOrganizationStatus(id,status){
+ const reason=status==='suspended'?(prompt('Reason for suspending this portfolio:')||'Suspended by platform developer') : null;
+ const {error}=await sb.from('platform_organization_status').upsert({organization_id:id,status,reason,updated_by:state.user.id,updated_at:new Date().toISOString()},{onConflict:'organization_id'});
+ if(error){toast(error.message);return}
+ await loadDeveloperData();toast(status==='suspended'?'Portfolio suspended.':'Portfolio reactivated.');renderDeveloperPage(state.page);
 }
 function fmtDate(v){if(!v)return '—';return new Date(v+'T00:00:00').toLocaleDateString('en-KE',{day:'numeric',month:'short',year:'numeric'})}
 function overview(){
@@ -200,7 +259,16 @@ function renderPage(key){
  else if(key==='settings'){$('#pageTitle').textContent='Account settings';$('#pageSubtitle').textContent='Your rental portfolio profile.';$('#pageContent').innerHTML='<section class="panel" style="max-width:620px"><h3>Portfolio details</h3><div class="field"><label>Portfolio name</label><input id="orgEdit" value="'+esc(state.org.name)+'"></div><button class="btn primary" id="saveOrg">Save portfolio name</button><p class="muted" style="margin-top:18px">Signed in as '+esc(state.user.email)+' · Role: '+esc(state.role)+'</p></section>';$('#saveOrg').onclick=async()=>{const {error}=await sb.from('organizations').update({name:$('#orgEdit').value}).eq('id',state.org.id);if(error)toast(error.message);else{await loadAll();toast('Portfolio updated.')}}}
 }
 async function startSession(user){
- state.user=user;try{await loadAll();showApp();renderPage('overview')}catch(e){showAuth();authMessage(e.message)}
+ state.user=user;try{
+  const {data:admin,error}=await sb.from('platform_admins').select('user_id').eq('user_id',user.id).maybeSingle();
+  if(error)throw error;
+  if(admin){
+   state.isDeveloper=true;
+   const {data:profile}=await sb.from('profiles').select('full_name').eq('id',user.id).maybeSingle();state.profile=profile;
+   await loadDeveloperData();showApp();renderDeveloperPage('developer-overview');return;
+  }
+  state.isDeveloper=false;await loadAll();showApp();renderPage('overview');
+ }catch(e){showAuth();authMessage(e.message)}
 }
 $('#showSignup').onclick=()=>{$('#loginBox').classList.add('hidden');$('#signupBox').classList.remove('hidden');authMessage('')};
 $('#showLogin').onclick=()=>{$('#signupBox').classList.add('hidden');$('#loginBox').classList.remove('hidden');authMessage('')};
@@ -209,6 +277,8 @@ $('#signupForm').addEventListener('submit',async e=>{e.preventDefault();const f=
 $('#logoutBtn').onclick=async()=>{await sb.auth.signOut();state.user=null;showAuth()};
 $('#menuBtn').onclick=()=>$('#sidebar').classList.toggle('open');
 document.addEventListener('click',e=>{
+ const dev=e.target.closest('[data-devpage]');if(dev){renderDeveloperPage(dev.dataset.devpage);$('#sidebar').classList.remove('open')}
+ const orgAction=e.target.closest('[data-org-status]');if(orgAction)setOrganizationStatus(orgAction.dataset.orgId,orgAction.dataset.orgStatus);
  const nav=e.target.closest('[data-page]');if(nav){renderPage(nav.dataset.page);$('#sidebar').classList.remove('open')}
  const go=e.target.closest('[data-go]');if(go)renderPage(go.dataset.go);
  const del=e.target.closest('[data-delete]');if(del)deleteRecord(del.dataset.delete,del.dataset.id);
