@@ -1,4 +1,4 @@
-name: Deploy MyHouseManager to GitHub Pages
+name: Deploy SAEM TECH MOBILE to GitHub Pages
 on:
   push:
     branches: [main]
