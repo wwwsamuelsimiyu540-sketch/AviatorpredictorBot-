@@ -1,4 +1,4 @@
-name: Validate MyHouseManager
+name: Validate SAEM TECH MOBILE
 on:
   push:
     branches: [main]
