@@ -33,5 +33,8 @@ Set the Supabase Auth Site URL and redirect URLs to the published GitHub Pages U
 ## Device servicing
 Direct USB communication requires the Windows Python desktop companion and Android SDK Platform Tools (ADB/Fastboot). A browser page cannot execute ADB/Fastboot. Download Platform Tools from https://developer.android.com/tools/releases/platform-tools.
 
+## Install on Android
+The responsive web app is configured as a PWA. Open the published site in Chrome on Android and use the browser menu → **Install app** or **Add to Home screen**. The first offline shell is cached; sign-in and database actions still need an internet connection.
+
 ## Safety
 No FRP/account/screen-lock bypass, no device identity changes. File transfer is limited to files the owner-authorised device exposes. Generic firmware flashing is not provided; future flashing support must be exact-model and manufacturer-specific.
