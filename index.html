@@ -1,290 +1,55 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#102a43"><title>MyHouseManager | Rental Management</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101b2d"><title>SAEM TECH MOBILE</title>
 <style>
-:root{--navy:#102a43;--navy2:#173f5f;--teal:#18a999;--bg:#f3f6fa;--ink:#172b4d;--muted:#68788d;--line:#e4eaf1;--white:#fff;--red:#c2414b;--amber:#a66b12}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}
-.auth-wrap{min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr;background:#fff}.auth-brand{background:linear-gradient(145deg,#102a43,#1d5570);color:#fff;padding:8vw;display:flex;flex-direction:column;justify-content:center}.brand-mark{width:52px;height:52px;border-radius:16px;background:#18a999;display:grid;place-items:center;font-weight:900;font-size:24px}.auth-brand h1{font-size:clamp(34px,5vw,58px);line-height:1.05;margin:28px 0 16px}.auth-brand p{color:#c9d9e6;max-width:420px;font-size:17px}.auth-card{width:min(430px,calc(100% - 40px));margin:auto;padding:34px 0}.auth-card h2{font-size:28px;margin:0 0 8px}.muted{color:var(--muted)}.field{display:grid;gap:6px;margin:14px 0}.field label{font-size:13px;font-weight:700;color:#43556d}.field input,.field select,.field textarea{width:100%;border:1px solid #d8e0e9;border-radius:10px;padding:12px;background:#fff;color:var(--ink);outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px #18a99920}.btn{border:0;border-radius:10px;padding:11px 16px;background:var(--navy);color:#fff;font-weight:700}.btn:hover{filter:brightness(1.1)}.btn.primary{background:var(--teal)}.btn.light{background:#eaf3f5;color:var(--navy)}.btn.danger{background:#fff0f0;color:var(--red)}.btn.full{width:100%;margin-top:12px}.link-btn{border:0;background:none;color:#087f79;font-weight:700;padding:8px}
-.app{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:252px;background:var(--navy);color:#fff;padding:22px 15px;display:flex;flex-direction:column;z-index:5}.side-brand{display:flex;gap:11px;align-items:center;padding:4px 9px 24px}.side-brand .brand-mark{width:40px;height:40px;border-radius:12px;font-size:19px}.side-brand strong{display:block;font-size:15px}.side-brand small{color:#a9c0d1}.nav-label{font-size:10px;letter-spacing:1.4px;color:#8ba6ba;padding:12px 12px 7px}.nav-btn{display:flex;gap:12px;align-items:center;width:100%;border:0;background:transparent;color:#c5d4df;padding:12px;border-radius:9px;text-align:left;margin:2px 0}.nav-btn:hover,.nav-btn.active{background:#ffffff18;color:#fff}.nav-btn .ico{width:20px;text-align:center}.side-bottom{margin-top:auto;border-top:1px solid #ffffff22;padding-top:15px}.main{margin-left:252px;padding:26px 32px 48px;max-width:1600px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px}.topbar h1{font-size:25px;margin:0}.topbar p{margin:4px 0 0;color:var(--muted)}.user-pill{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);padding:8px 12px;border-radius:12px}.avatar{width:34px;height:34px;border-radius:50%;background:#d9f3ee;color:#087f79;display:grid;place-items:center;font-weight:800}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:0 3px 12px #1b355408}.stat{padding:18px}.stat .label{color:var(--muted);font-size:13px}.stat .value{font-size:28px;font-weight:800;margin:8px 0 3px}.stat .hint{font-size:12px;color:var(--muted)}.panel{padding:20px;margin-top:18px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.panel h3{margin:0;font-size:16px}.section-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.65fr);gap:16px}.quick-actions{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.quick-actions button{padding:14px;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;color:var(--ink);font-weight:700}.quick-actions button span{display:block;color:var(--muted);font-weight:400;font-size:12px;margin-top:4px}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:620px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-weight:700;background:#fbfcfe}td strong{font-size:13px}.actions{display:flex;gap:6px}.small-btn{border:1px solid var(--line);background:#fff;border-radius:7px;padding:6px 9px;font-size:12px}.empty{text-align:center;padding:34px;color:var(--muted)}.content-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px}.content-head h2{margin:0;font-size:21px}.content-head p{margin:4px 0 0;color:var(--muted)}.content-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(280px,.7fr);gap:16px}.form-panel{align-self:start}.form-panel h3{margin-bottom:10px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.form-grid .field.full-span{grid-column:1/-1}.status{display:inline-block;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:700;background:#edf3f8;color:#4d6278}.status.active,.status.occupied,.status.completed{background:#e4f6ef;color:#16815d}.status.available,.status.open{background:#fff4df;color:#99640b}.status.maintenance,.status.in_progress{background:#fff0e8;color:#b65c27}.status.suspended{background:#fff0f0;color:#b4232c}.dev-intro{background:linear-gradient(120deg,#102a43,#1d5570);color:#fff;border-radius:16px;padding:24px;margin-bottom:18px}.dev-intro p{color:#d2e1ea;margin:6px 0 0}.dev-actions{display:flex;gap:8px;flex-wrap:wrap}.dev-table button{white-space:nowrap}.toast{position:fixed;right:20px;bottom:20px;background:#102a43;color:#fff;padding:13px 18px;border-radius:10px;box-shadow:0 8px 30px #102a4333;z-index:20;max-width:360px}.mobile-menu{display:none}
-@media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}.content-layout,.section-grid{grid-template-columns:1fr}.main{padding:22px 20px 40px}}
-@media(max-width:700px){.auth-wrap{grid-template-columns:1fr}.auth-brand{display:none}.sidebar{width: min(280px,85vw);transform:translateX(-105%);transition:.2s}.sidebar.open{transform:translateX(0)}.main{margin:0;padding:18px 14px 36px}.mobile-menu{display:inline-flex}.topbar h1{font-size:21px}.user-pill .user-name{display:none}.grid{gap:9px}.stat{padding:14px}.stat .value{font-size:23px}.form-grid{grid-template-columns:1fr}.form-grid .field.full-span{grid-column:auto}.content-head{align-items:flex-start;flex-direction:column}}
-</style>
-</head>
-<body>
-<div id="auth" class="auth-wrap">
- <section class="auth-brand"><div class="brand-mark">H</div><h1>Manage your rentals with confidence.</h1><p>One clear workspace for properties, tenants, rent collection, expenses and maintenance.</p><p style="font-size:12px;margin-top:36px">MYHOUSEMANAGER · RENTAL OPERATIONS</p></section>
- <section class="auth-card">
-  <div class="brand-mark" style="margin-bottom:22px">H</div>
-  <div id="loginBox"><h2>Welcome back</h2><p class="muted">Sign in to manage your rental portfolio.</p>
-   <form id="loginForm"><div class="field"><label>Email address</label><input name="email" type="email" required autocomplete="email"></div><div class="field"><label>Password</label><input name="password" type="password" required autocomplete="current-password"></div><button class="btn primary full" type="submit">Sign in</button></form>
-   <p class="muted" style="text-align:center;margin-top:18px">New to MyHouseManager? <button class="link-btn" id="showSignup">Create an account</button></p>
-  </div>
-  <div id="signupBox" class="hidden"><h2>Create your account</h2><p class="muted">Set up your rental portfolio.</p>
-   <form id="signupForm"><div class="field"><label>Your full name</label><input name="full_name" required></div><div class="field"><label>Portfolio / business name</label><input name="organization_name" required placeholder="e.g. Simiyu Properties"></div><div class="field"><label>Email address</label><input name="email" type="email" required></div><div class="field"><label>Password (at least 8 characters)</label><input name="password" type="password" minlength="8" required></div><button class="btn primary full" type="submit">Create rental account</button></form>
-   <p class="muted" style="text-align:center;margin-top:18px">Already registered? <button class="link-btn" id="showLogin">Sign in</button></p>
-  </div>
-  <p id="authMessage" class="muted" role="status"></p>
- </section>
-</div>
-<div id="app" class="app hidden">
- <aside class="sidebar" id="sidebar">
-  <div class="side-brand"><div class="brand-mark">H</div><div><strong>MyHouseManager</strong><small>Rental management</small></div></div>
-  <div class="nav-label">WORKSPACE</div>
-  <button class="nav-btn active" data-page="overview"><span class="ico">▦</span>Overview</button>
-  <button class="nav-btn" data-page="properties"><span class="ico">⌂</span>Properties & units</button>
-  <button class="nav-btn" data-page="tenants"><span class="ico">♙</span>Tenants</button>
-  <button class="nav-btn" data-page="leases"><span class="ico">▤</span>Leases</button>
-  <button class="nav-btn" data-page="payments"><span class="ico">KSh</span>Rent payments</button>
-  <button class="nav-btn" data-page="expenses"><span class="ico">↗</span>Expenses</button>
-  <button class="nav-btn" data-page="maintenance"><span class="ico">⚒</span>Maintenance</button>
-  <div class="side-bottom"><button class="nav-btn" data-page="settings"><span class="ico">⚙</span>Account settings</button><button class="nav-btn" id="logoutBtn"><span class="ico">⇥</span>Sign out</button></div>
- </aside>
- <main class="main">
-  <header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="btn light mobile-menu" id="menuBtn">☰</button><div><h1 id="pageTitle">Overview</h1><p id="pageSubtitle">Your rental portfolio at a glance.</p></div></div><div class="user-pill"><div class="avatar" id="userInitial">U</div><div class="user-name"><strong id="userName">Account</strong><div class="muted" style="font-size:11px" id="orgName">Portfolio</div></div></div></header>
-  <div id="pageContent"></div>
- </main>
-</div>
-<div id="toast" class="toast hidden"></div>
+:root{--nav:#101b2d;--blue:#2878e5;--bg:#f3f6fb;--ink:#18263d;--muted:#738097;--line:#e2e8f0}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,Arial}button,input,select,textarea{font:inherit}button{cursor:pointer}.hide{display:none!important}.auth{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;background:#fff}.hero{background:linear-gradient(145deg,#101b2d,#1b4d78);color:#fff;padding:9vw;display:flex;flex-direction:column;justify-content:center}.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.05}.hero p{color:#d0deec;max-width:430px}.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}.authbox{width:min(420px,90%);margin:auto}.field{display:grid;gap:5px;margin:12px 0}.field label{font-size:12px;font-weight:700;color:#58677e}.field input,.field select,.field textarea{padding:11px;border:1px solid #d8e0ea;border-radius:9px;width:100%;background:#fff}.btn{border:0;border-radius:9px;padding:10px 14px;background:var(--nav);color:#fff;font-weight:700}.primary{background:var(--blue)}.soft{background:#eaf1fb;color:#225a9c}.full{width:100%}.layout{display:flex;min-height:100vh}.side{width:238px;background:var(--nav);color:white;padding:20px 14px;position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column}.brand{font-weight:850;font-size:16px;padding:10px 8px 24px}.brand small{display:block;color:#a9bdd3;font-weight:400}.nav{border:0;background:transparent;color:#c8d4e2;text-align:left;padding:11px;border-radius:8px;margin:2px 0}.nav.active,.nav:hover{background:#ffffff1b;color:#fff}.bottom{margin-top:auto;border-top:1px solid #ffffff25;padding-top:12px}.main{margin-left:238px;padding:25px;width:calc(100% - 238px);max-width:1600px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}.top h1{margin:0;font-size:24px}.muted{color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px}.stat b{display:block;font-size:27px;margin:5px 0}.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:15px}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.panel h3{margin:0}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:640px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);font-size:12px}th{color:var(--muted);background:#fafbfd}.tag{background:#eaf1fb;color:#285d9d;border-radius:20px;padding:4px 8px;font-size:10px;font-weight:750}.empty{text-align:center;padding:28px;color:var(--muted)}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.grid2{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}.quick{display:grid;grid-template-columns:1fr 1fr;gap:8px}.quick button{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;text-align:left;font-weight:700}.quick small{display:block;color:var(--muted);font-weight:400}.modalbg{position:fixed;inset:0;background:#101b2d99;display:grid;place-items:center;padding:15px;z-index:20}.modal{background:#fff;border-radius:14px;padding:20px;width:min(620px,100%);max-height:92vh;overflow:auto}.modalhead{display:flex;justify-content:space-between;align-items:center}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.wide{grid-column:1/-1}.toast{position:fixed;bottom:18px;right:18px;background:#13243b;color:white;padding:12px 16px;border-radius:9px;z-index:30}.notice{background:#fff8e8;border:1px solid #f0dfb7;padding:12px;border-radius:10px;color:#78550e;font-size:12px}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.main{padding:18px}}@media(max-width:680px){.auth{grid-template-columns:1fr}.hero{display:none}.side{width:210px;transform:translateX(-105%);transition:.2s;z-index:10}.side.open{transform:translateX(0)}.main{margin:0;width:100%;padding:14px}.stats{gap:8px}.stat{padding:12px}.stat b{font-size:22px}.formgrid{grid-template-columns:1fr}.wide{grid-column:auto}.top h1{font-size:20px}}
+</style></head><body>
+<div id="auth" class="auth"><section class="hero"><div style="font-size:22px;font-weight:900">ST / SAEM TECH MOBILE</div><h1>Phone servicing, organised.</h1><p>Manage repair customers, service jobs, diagnostics, firmware records and your workshop from one place.</p></section><section class="authbox"><h2 id="authTitle">Welcome back</h2><p class="muted">Sign in to your servicing workspace.</p>
+<form id="login"><div class="field"><label>Email</label><input name="email" type="email" required></div><div class="field"><label>Password</label><input name="password" type="password" required></div><button class="btn primary full">Sign in</button></form>
+<form id="signup" class="hide"><div class="field"><label>Your full name</label><input name="full_name" required></div><div class="field"><label>Workshop name</label><input name="organization_name" value="SAEM TECH MOBILE" required></div><div class="field"><label>Email</label><input name="email" type="email" required></div><div class="field"><label>Password (8+ characters)</label><input name="password" type="password" minlength="8" required></div><button class="btn primary full">Create workshop</button></form>
+<p><button class="textbtn" id="toggleAuth" style="border:0;background:none;color:#2878e5">Create an account</button></p><p id="authMsg" class="muted"></p></section></div>
+<div id="app" class="layout hide"><aside id="side" class="side"><div class="brand">SAEM TECH MOBILE<small>Phone servicing system</small></div><button class="nav active" data-page="home">▦ Dashboard</button><button class="nav" data-page="jobs">▣ Repair jobs</button><button class="nav" data-page="customers">♙ Customers</button><button class="nav" data-page="devices">▯ Device manager</button><button class="nav" data-page="firmware">▤ Firmware library</button><button class="nav" data-page="files">▧ File handling</button><button class="nav" data-page="diagnostics">⌁ Diagnostics</button><div class="bottom"><button class="nav" id="logout">⇥ Sign out</button></div></aside>
+<main class="main"><header class="top"><div class="row"><button class="btn soft" id="menu">☰</button><div><h1 id="title">Dashboard</h1><div class="muted" id="subtitle">Your workshop at a glance</div></div></div><div id="who" class="muted"></div></header><div id="content"></div></main></div>
+<div id="modal"></div><div id="toast" class="toast hide"></div>
 <script type="module">
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.57.0';
-const SUPABASE_URL='https://ncovltxmkllzkwcdjnna.supabase.co';
-const SUPABASE_PUBLISHABLE_KEY='sb_publishable_xu2JzUB62qLrmqnJULwSUw_KzbWfeRa';
-const sb=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
-const $=s=>document.querySelector(s);
-const state={user:null,org:null,profile:null,page:'overview',isDeveloper:false,organizations:[],organizationStatuses:[],members:[],data:{properties:[],units:[],tenants:[],leases:[],payments:[],expenses:[],maintenance_requests:[]},editing:null};
-const configs={
- properties:{title:'Properties & units',subtitle:'Manage buildings, rental units and occupancy.',table:'properties',fields:[['name','Property name','text',true],['address','Location / address','text'],['property_type','Property type','select',true,['Residential','Commercial','Mixed use']],['notes','Notes','textarea']]},
- units:{title:'Units',subtitle:'Add rooms, apartments and their monthly rent.',table:'units',fields:[['property_id','Property','select',true,'properties'],['unit_number','Unit / house number','text',true],['bedrooms','Bedrooms','number',true],['monthly_rent','Monthly rent (KSh)','number',true],['status','Status','select',true,['available','occupied','maintenance']]]},
- tenants:{title:'Tenants',subtitle:'Keep tenant contacts and identification details.',table:'tenants',fields:[['full_name','Full name','text',true],['phone','Phone number','tel',true],['email','Email','email'],['national_id','National ID','text'],['emergency_contact','Emergency contact','text'],['notes','Notes','textarea']]},
- leases:{title:'Leases',subtitle:'Assign tenants to units and record lease terms.',table:'leases',fields:[['unit_id','Unit','select',true,'units'],['tenant_id','Tenant','select',true,'tenants'],['start_date','Start date','date',true],['end_date','End date','date'],['monthly_rent','Monthly rent (KSh)','number',true],['deposit','Deposit (KSh)','number'],['status','Status','select',true,['active','ended']]]},
- payments:{title:'Rent payments',subtitle:'Record collections and track rent income.',table:'payments',fields:[['lease_id','Tenant / unit lease','select',true,'leases'],['amount','Amount received (KSh)','number',true],['paid_on','Payment date','date',true],['method','Payment method','select',true,['M-Pesa','Bank','Cash','Other']],['reference','M-Pesa / bank reference','text'],['receipt_no','Receipt number','text'],['notes','Notes','textarea']]},
- expenses:{title:'Expenses',subtitle:'Track property costs and operating expenses.',table:'expenses',fields:[['property_id','Property','select',false,'properties'],['category','Expense category','select',true,['Repairs','Water','Electricity','Security','Cleaning','Management','Other']],['amount','Amount (KSh)','number',true],['incurred_on','Date','date',true],['description','Description','textarea']]},
- maintenance:{title:'Maintenance',subtitle:'Record repair requests and follow their progress.',table:'maintenance_requests',fields:[['property_id','Property','select',true,'properties'],['unit_id','Unit','select',false,'units'],['tenant_id','Tenant','select',false,'tenants'],['title','Issue / repair title','text',true],['description','Description','textarea'],['priority','Priority','select',true,['low','normal','high','urgent']],['status','Status','select',true,['open','in_progress','completed']],['cost','Repair cost (KSh)','number']]}
-};
-const money=n=>'KSh '+Number(n||0).toLocaleString('en-KE',{maximumFractionDigits:2});
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),3500)}
-function authMessage(msg){$('#authMessage').textContent=msg}
-function showAuth(){ $('#auth').classList.remove('hidden');$('#app').classList.add('hidden')}
-function showApp(){ $('#auth').classList.add('hidden');$('#app').classList.remove('hidden')}
-function statusTag(v){return '<span class="status '+esc(v)+'">'+esc((v||'').replace('_',' '))+'</span>'}
-function rows(name){return state.data[name]||[]}
-async function loadAll(){
- const {data:mem,error:me}=await sb.from('org_members').select('organization_id,role').eq('user_id',state.user.id).limit(1).single();if(me)throw me;
- const {data:org,error:oe}=await sb.from('organizations').select('id,name').eq('id',mem.organization_id).single();if(oe)throw oe;
- const {data:orgStatus,error:se}=await sb.from('platform_organization_status').select('status,reason').eq('organization_id',org.id).maybeSingle();if(se)throw se;
- if(orgStatus?.status==='suspended')throw new Error('This rental portfolio is suspended. Please contact MyHouseManager support.');
- state.org=org;state.role=mem.role;
- const names=Object.keys(state.data);
- for(const name of names){const {data,error}=await sb.from(name).select('*').order('created_at',{ascending:false}).limit(500);if(error)throw error;state.data[name]=data||[]}
- const {data:profile}=await sb.from('profiles').select('full_name').eq('id',state.user.id).single();state.profile=profile;
- $('#userName').textContent=profile?.full_name||state.user.email;$('#userInitial').textContent=(profile?.full_name||state.user.email||'U').slice(0,1).toUpperCase();$('#orgName').textContent=org.name;
+import{createClient}from'https://esm.sh/@supabase/supabase-js@2.57.0';
+const sb=createClient('https://ncovltxmkllzkwcdjnna.supabase.co','sb_publishable_xu2JzUB62qLrmqnJULwSUw_KzbWfeRa');
+const $=s=>document.querySelector(s),S={user:null,org:null,customers:[],jobs:[],firmware:[],page:'home'};
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=v=>'KSh '+Number(v||0).toLocaleString('en-KE');
+function toast(m){$('#toast').textContent=m;$('#toast').classList.remove('hide');setTimeout(()=>$('#toast').classList.add('hide'),3200)}
+function tag(v){return '<span class="tag">'+esc(v)+'</span>'}
+function showAuth(m=''){ $('#auth').classList.remove('hide');$('#app').classList.add('hide');$('#authMsg').textContent=m}
+async function load(){
+ const {data:m,error}=await sb.from('org_members').select('organization_id,role').eq('user_id',S.user.id).limit(1).single();if(error)throw error;
+ const {data:o,error:oe}=await sb.from('organizations').select('id,name').eq('id',m.organization_id).single();if(oe)throw oe;S.org=o;
+ const [c,j,f,p]=await Promise.all([sb.from('repair_customers').select('*').order('created_at',{ascending:false}),sb.from('repair_jobs').select('*').order('created_at',{ascending:false}),sb.from('firmware_catalog').select('*').order('created_at',{ascending:false}),sb.from('profiles').select('full_name').eq('id',S.user.id).maybeSingle()]);
+ for(const r of [c,j,f])if(r.error)throw r.error;S.customers=c.data||[];S.jobs=j.data||[];S.firmware=f.data||[];$('#who').textContent=(p.data?.full_name||S.user.email)+' · '+o.name;
 }
-async function loadDeveloperData(){
- const [orgs,statuses,members]=await Promise.all([
-  sb.from('organizations').select('id,name,created_at,created_by').order('created_at',{ascending:false}).limit(1000),
-  sb.from('platform_organization_status').select('organization_id,status,reason,updated_at'),
-  sb.from('org_members').select('organization_id,user_id,role')
- ]);
- if(orgs.error)throw orgs.error;if(statuses.error)throw statuses.error;if(members.error)throw members.error;
- state.organizations=orgs.data||[];state.organizationStatuses=statuses.data||[];state.members=members.data||[];
- $('#userName').textContent=state.profile?.full_name||state.user.email;
- $('#userInitial').textContent=(state.profile?.full_name||state.user.email||'D').slice(0,1).toUpperCase();
- $('#orgName').textContent='Platform developer';
+async function start(u){S.user=u;try{await load();$('#auth').classList.add('hide');$('#app').classList.remove('hide');render('home')}catch(e){showAuth(e.message)}}
+function tableJobs(list=S.jobs){if(!list.length)return '<div class="empty">No repair jobs yet. Select Receive Phone to register a device.</div>';return '<div class="tablewrap"><table><thead><tr><th>Job</th><th>Customer</th><th>Device</th><th>Issue</th><th>Status</th><th>Balance</th><th></th></tr></thead><tbody>'+list.map(j=>{let c=S.customers.find(x=>x.id===j.customer_id)||{};return '<tr><td><b>'+esc(j.job_number)+'</b></td><td>'+esc(c.full_name||'—')+'<br>'+esc(c.phone||'')+'</td><td>'+esc(j.device_brand)+' '+esc(j.device_model)+'</td><td>'+esc(j.reported_issue)+'</td><td>'+tag(j.status)+'</td><td>'+money(Math.max(0,Number(j.final_cost||j.quoted_cost)-Number(j.amount_paid)))+'</td><td><button class="btn soft" data-edit="'+j.id+'">Edit</button> <button class="btn soft" data-detail="'+j.id+'">Notes</button></td></tr>'}).join('')+'</tbody></table></div>'}
+function heading(t,d,b=''){return '<div class="panelhead"><div><h2>'+t+'</h2><span class="muted">'+d+'</span></div>'+b+'</div>'}
+function render(page){S.page=page;document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===page));$('#side').classList.remove('open');
+ if(page==='home'){let open=S.jobs.filter(x=>!['Collected','Cancelled'].includes(x.status)).length,ready=S.jobs.filter(x=>x.status==='Ready for Collection').length,balance=S.jobs.reduce((a,j)=>a+Math.max(0,Number(j.final_cost||j.quoted_cost)-Number(j.amount_paid)),0);
+ $('#title').textContent='Dashboard';$('#subtitle').textContent='Your phone repair workshop at a glance';$('#content').innerHTML='<div class="stats"><div class="stat">Total repair jobs<b>'+S.jobs.length+'</b><small class="muted">All service records</small></div><div class="stat">Active repairs<b>'+open+'</b><small class="muted">Still in workshop</small></div><div class="stat">Ready for collection<b>'+ready+'</b><small class="muted">Awaiting pickup</small></div><div class="stat">Customers<b>'+S.customers.length+'</b><small class="muted">Registered customers</small></div><div class="stat">Outstanding balance<b style="font-size:20px">'+money(balance)+'</b><small class="muted">Estimated unpaid work</small></div><div class="stat">Firmware records<b>'+S.firmware.length+'</b><small class="muted">Catalogue entries</small></div></div><div class="grid2"><section class="panel">'+heading('Recent repair jobs','Latest workshop activity')+tableJobs(S.jobs.slice(0,5))+'</section><section class="panel"><h3>Quick actions</h3><div class="quick"><button data-action="job">＋ Receive phone<small>Create repair job</small></button><button data-action="customer">＋ Add customer<small>Save customer details</small></button><button data-page="devices">▯ Connect device<small>USB workstation</small></button><button data-page="firmware">▤ Firmware library<small>Save package details</small></button></div></section></div>'}
+ if(page==='jobs'){$('#title').textContent='Repair jobs';$('#subtitle').textContent='Register phones and track repair progress';$('#content').innerHTML='<section class="panel">'+heading('Repair job register','Manage repair work from intake to collection','<button class="btn primary" data-action="job">＋ Receive phone</button>')+'<input id="search" placeholder="Search job, customer, phone or model" style="padding:10px;border:1px solid #dce3ed;border-radius:8px;width:min(360px,100%);margin-bottom:12px"><div id="jobRows">'+tableJobs()+'</div></section>';$('#search').oninput=e=>{let q=e.target.value.toLowerCase();$('#jobRows').innerHTML=tableJobs(S.jobs.filter(j=>{let c=S.customers.find(x=>x.id===j.customer_id)||{};return [j.job_number,j.device_brand,j.device_model,j.reported_issue,c.full_name,c.phone].join(' ').toLowerCase().includes(q)}))}}
+ if(page==='customers'){$('#title').textContent='Customers';$('#subtitle').textContent='Workshop customer directory';$('#content').innerHTML='<section class="panel">'+heading('Customers','Customer contacts and repair history','<button class="btn primary" data-action="customer">＋ Add customer</button>')+(S.customers.length?'<div class="tablewrap"><table><thead><tr><th>Name</th><th>Phone</th><th>Email</th><th>Repair jobs</th></tr></thead><tbody>'+S.customers.map(c=>'<tr><td>'+esc(c.full_name)+'</td><td>'+esc(c.phone)+'</td><td>'+esc(c.email||'—')+'</td><td>'+S.jobs.filter(j=>j.customer_id===c.id).length+'</td></tr>').join('')+'</tbody></table></div>':'<div class="empty">No customers yet.</div>')+'</section>'}
+ if(page==='devices'){$('#title').textContent='Device manager';$('#subtitle').textContent='Connect Android phones to the Windows servicing workstation';$('#content').innerHTML='<section class="panel"><h2>ADB / Fastboot workstation</h2><p>USB phone detection and low-level device communication run in the Windows Python companion. This web dashboard cannot directly execute ADB or Fastboot commands.</p><ol><li>Install Android SDK Platform Tools.</li><li>Install the correct manufacturer USB driver.</li><li>Enable USB debugging on an authorised device.</li><li>Connect the phone and approve the computer prompt.</li></ol><p><a href="https://developer.android.com/tools/releases/platform-tools" target="_blank" rel="noopener">Official Platform Tools download</a></p></section>'}
+ if(page==='firmware'){$('#title').textContent='Firmware library';$('#subtitle').textContent='Record exact device, build, region and checksum details';$('#content').innerHTML='<section class="panel">'+heading('Firmware catalogue','Metadata only; files stay in your secured workstation','<button class="btn primary" data-action="firmware">＋ Add firmware</button>')+(S.firmware.length?'<div class="tablewrap"><table><thead><tr><th>Brand / model</th><th>Region</th><th>Build</th><th>Android</th><th>File</th><th>SHA-256</th></tr></thead><tbody>'+S.firmware.map(f=>'<tr><td>'+esc(f.brand)+' '+esc(f.model)+'</td><td>'+esc(f.region||'—')+'</td><td>'+esc(f.build_version||'—')+'</td><td>'+esc(f.android_version||'—')+'</td><td>'+esc(f.file_name)+'</td><td>'+esc(f.checksum_sha256||'—')+'</td></tr>').join('')+'</tbody></table></div>':'<div class="empty">No firmware records yet.</div>')+'</section><p class="notice">Flashing is not enabled as a generic action. Use only exact model/variant firmware and verified manufacturer-supported procedures. Incorrect firmware can erase data or damage a device.</p>'}
+ if(page==='files'){$('#title').textContent='File handling';$('#subtitle').textContent='Transfer and back up files the phone permits you to access';$('#content').innerHTML='<div class="grid2"><section class="panel"><h3>File transfer</h3><p>Use the Windows companion with ADB to list shared phone storage, copy accessible files to the computer and send selected files to the phone.</p></section><section class="panel"><h3>Backup workflow</h3><ol><li>Connect and authorise the device.</li><li>Select accessible files.</li><li>Choose a secure backup folder.</li><li>Verify copied files.</li></ol></section></div><p class="notice">Android app-private data and protected areas remain restricted. No lock or anti-theft bypass is performed.</p>'}
+ if(page==='diagnostics'){$('#title').textContent='Diagnostics';$('#subtitle').textContent='Prepare the Windows servicing workstation';$('#content').innerHTML='<section class="panel"><h3>Setup checklist</h3><ol><li>Install Python 3.10 or newer.</li><li>Install ADB and Fastboot Platform Tools.</li><li>Install the correct phone USB driver.</li><li>Install the SAEM TECH MOBILE desktop companion.</li><li>Connect an authorised test phone and verify device information.</li></ol></section><section class="panel"><h3>Supported initial checks</h3><p>Manufacturer, model, Android release, SDK version, ADB state, Fastboot detection and transfer logs.</p></section>'}
 }
-function renderDeveloperShell(){
- $('#sidebar').innerHTML=`<div class="side-brand"><div class="brand-mark">H</div><div><strong>MyHouseManager</strong><small>Developer control</small></div></div>
- <div class="nav-label">PLATFORM</div>
- <button class="nav-btn active" data-devpage="developer-overview"><span class="ico">▦</span>Overview</button>
- <button class="nav-btn" data-devpage="developer-landlords"><span class="ico">♙</span>Landlord accounts</button>
- <div class="side-bottom"><div class="nav-label">SYSTEM</div><button class="nav-btn" data-devpage="developer-settings"><span class="ico">⚙</span>Developer settings</button><button class="nav-btn" id="logoutBtn"><span class="ico">⇥</span>Sign out</button></div>`;
- $('#menuBtn').classList.remove('hidden');
- $('#logoutBtn').onclick=async()=>{await sb.auth.signOut();state.user=null;state.isDeveloper=false;showAuth()};
-}
-function developerAccountsTable(list){
- if(!list.length)return '<div class="empty">No landlord accounts have registered yet.</div>';
- return '<div class="table-wrap dev-table"><table><thead><tr><th>Portfolio / landlord</th><th>Registered</th><th>Members</th><th>Status</th><th>Action</th></tr></thead><tbody>'+
- list.map(org=>{
-  const st=state.organizationStatuses.find(x=>x.organization_id===org.id);
-  const status=st?.status||'active';
-  const count=state.members.filter(m=>m.organization_id===org.id).length;
-  return '<tr><td><strong>'+esc(org.name)+'</strong><div class="muted" style="font-size:11px">ID: '+esc(org.id.slice(0,8))+'…</div></td><td>'+fmtDate((org.created_at||'').slice(0,10))+'</td><td>'+count+'</td><td>'+statusTag(status)+'</td><td><button class="small-btn" data-org-status="'+(status==='suspended'?'active':'suspended')+'" data-org-id="'+org.id+'">'+(status==='suspended'?'Reactivate':'Suspend')+'</button></td></tr>';
- }).join('')+'</tbody></table></div>';
-}
-function renderDeveloperPage(page){
- state.page=page;renderDeveloperShell();
- document.querySelectorAll('.nav-btn[data-devpage]').forEach(b=>b.classList.toggle('active',b.dataset.devpage===page));
- const total=state.organizations.length;
- const suspended=state.organizationStatuses.filter(x=>x.status==='suspended').length;
- const active=total-suspended;
- const ownerCount=state.members.filter(x=>x.role==='owner').length;
- if(page==='developer-overview'){
-  $('#pageTitle').textContent='Developer dashboard';$('#pageSubtitle').textContent='Monitor and control the MyHouseManager platform.';
-  $('#pageContent').innerHTML='<section class="dev-intro"><h2 style="margin:0">Platform control centre</h2><p>Manage landlord accounts and keep track of platform access.</p></section>'+
-  '<div class="grid"><div class="stat"><div class="label">Registered portfolios</div><div class="value">'+total+'</div><div class="hint">All landlord accounts</div></div><div class="stat"><div class="label">Active portfolios</div><div class="value">'+active+'</div><div class="hint">Accounts allowed to operate</div></div><div class="stat"><div class="label">Suspended portfolios</div><div class="value">'+suspended+'</div><div class="hint">Access currently blocked</div></div><div class="stat"><div class="label">Landlord owners</div><div class="value">'+ownerCount+'</div><div class="hint">Registered owner memberships</div></div></div>'+
-  '<section class="panel"><div class="panel-head"><h3>Recently registered landlord accounts</h3><button class="small-btn" data-devpage="developer-landlords">View all</button></div>'+developerAccountsTable(state.organizations.slice(0,6))+'</section>';
- }else if(page==='developer-landlords'){
-  $('#pageTitle').textContent='Landlord accounts';$('#pageSubtitle').textContent='Review, activate or suspend rental portfolios.';
-  $('#pageContent').innerHTML='<section class="panel"><div class="panel-head"><h3>All registered portfolios</h3><span class="muted">'+total+' accounts</span></div>'+developerAccountsTable(state.organizations)+'</section>';
- }else{
-  $('#pageTitle').textContent='Developer settings';$('#pageSubtitle').textContent='Your platform access and account information.';
-  $('#pageContent').innerHTML='<section class="panel" style="max-width:700px"><h3>Developer account</h3><p class="muted">Signed in as '+esc(state.user.email)+'</p><p class="muted">Developer permissions are assigned securely by the platform database. Public landlord registration cannot grant developer access.</p><div class="status active">Developer access enabled</div></section>';
- }
-}
-async function setOrganizationStatus(id,status){
- const reason=status==='suspended'?(prompt('Reason for suspending this portfolio:')||'Suspended by platform developer') : null;
- const {error}=await sb.from('platform_organization_status').upsert({organization_id:id,status,reason,updated_by:state.user.id,updated_at:new Date().toISOString()},{onConflict:'organization_id'});
- if(error){toast(error.message);return}
- await loadDeveloperData();toast(status==='suspended'?'Portfolio suspended.':'Portfolio reactivated.');renderDeveloperPage(state.page);
-}
-function fmtDate(v){if(!v)return '—';return new Date(v+'T00:00:00').toLocaleDateString('en-KE',{day:'numeric',month:'short',year:'numeric'})}
-function overview(){
- const occupied=rows('units').filter(x=>x.status==='occupied').length;
- const available=rows('units').filter(x=>x.status==='available').length;
- const active=rows('leases').filter(x=>x.status==='active');
- const month=new Date().toISOString().slice(0,7);
- const collected=rows('payments').filter(x=>(x.paid_on||'').slice(0,7)===month).reduce((a,x)=>a+Number(x.amount),0);
- const costs=rows('expenses').filter(x=>(x.incurred_on||'').slice(0,7)===month).reduce((a,x)=>a+Number(x.amount),0);
- const recent=[...rows('payments')].sort((a,b)=>(b.paid_on||'').localeCompare(a.paid_on||'')).slice(0,5);
- return `<div class="grid">
- <div class="stat"><div class="label">Properties</div><div class="value">${rows('properties').length}</div><div class="hint">Buildings / sites</div></div>
- <div class="stat"><div class="label">Rental units</div><div class="value">${rows('units').length}</div><div class="hint">${occupied} occupied · ${available} available</div></div>
- <div class="stat"><div class="label">Active leases</div><div class="value">${active.length}</div><div class="hint">Current tenant agreements</div></div>
- <div class="stat"><div class="label">Tenants</div><div class="value">${rows('tenants').length}</div><div class="hint">Registered tenants</div></div>
- </div>
- <div class="grid" style="margin-top:15px">
- <div class="stat"><div class="label">Collected this month</div><div class="value" style="font-size:23px">${money(collected)}</div><div class="hint">Recorded rent receipts</div></div>
- <div class="stat"><div class="label">Expenses this month</div><div class="value" style="font-size:23px">${money(costs)}</div><div class="hint">Recorded operating costs</div></div>
- <div class="stat"><div class="label">Net cash recorded</div><div class="value" style="font-size:23px">${money(collected-costs)}</div><div class="hint">Collections less expenses</div></div>
- <div class="stat"><div class="label">Open maintenance</div><div class="value">${rows('maintenance_requests').filter(x=>x.status!=='completed').length}</div><div class="hint">Repairs needing attention</div></div>
- </div>
- <div class="section-grid"><section class="panel"><div class="panel-head"><h3>Recent rent payments</h3><button class="small-btn" data-go="payments">View all</button></div>${recent.length?tableHtml('payments',recent):'<div class="empty">No rent payments recorded yet.</div>'}</section>
- <section class="panel"><div class="panel-head"><h3>Quick actions</h3></div><div class="quick-actions"><button data-go="properties">＋ Add property<span>Create a building or site</span></button><button data-go="tenants">＋ Register tenant<span>Save tenant details</span></button><button data-go="leases">＋ Create lease<span>Assign a unit to a tenant</span></button><button data-go="payments">＋ Record payment<span>Issue a payment record</span></button></div></section></div>`;
-}
-function labelFor(table,row){
- if(table==='properties')return row.name;
- if(table==='units')return (rows('properties').find(x=>x.id===row.property_id)?.name||'Property')+' · '+row.unit_number;
- if(table==='tenants')return row.full_name;
- if(table==='leases')return (rows('tenants').find(x=>x.id===row.tenant_id)?.full_name||'Tenant')+' · '+(rows('units').find(x=>x.id===row.unit_id)?.unit_number||'Unit');
- return row.title||row.category||row.receipt_no||'Record';
-}
-function tableHtml(table,list){
- if(!list.length)return '<div class="empty">No records yet.</div>';
- const cols={
- properties:[['Property','name'],['Location','address'],['Type','property_type']],
- units:[['Unit','unit_number'],['Bedrooms','bedrooms'],['Rent / month','monthly_rent'],['Status','status']],
- tenants:[['Tenant','full_name'],['Phone','phone'],['Email','email']],
- leases:[['Tenant','tenant_id'],['Unit','unit_id'],['Start','start_date'],['Monthly rent','monthly_rent'],['Status','status']],
- payments:[['Payment','receipt_no'],['Lease','lease_id'],['Amount','amount'],['Date','paid_on'],['Method','method']],
- expenses:[['Category','category'],['Amount','amount'],['Date','incurred_on'],['Property','property_id']],
- maintenance_requests:[['Issue','title'],['Property','property_id'],['Priority','priority'],['Status','status'],['Cost','cost']]
- }[table]||[];
- const val=(r,k)=>{
-  if(k==='tenant_id')return table==='leases'?(rows('tenants').find(x=>x.id===r[k])?.full_name||'—'):(rows('tenants').find(x=>x.id===r[k])?.full_name||'—');
-  if(k==='unit_id')return rows('units').find(x=>x.id===r[k])?.unit_number||'—';
-  if(k==='property_id')return rows('properties').find(x=>x.id===r[k])?.name||'—';
-  if(k==='lease_id'){const l=rows('leases').find(x=>x.id===r[k]);return l?(rows('tenants').find(x=>x.id===l.tenant_id)?.full_name||'Lease'):'—'}
-  if(k==='monthly_rent'||k==='amount'||k==='cost')return money(r[k]);
-  if(k==='status'||k==='priority')return statusTag(r[k]);
-  if(k.endsWith('_date')||k==='paid_on'||k==='incurred_on'||k==='start_date')return fmtDate(r[k]);
-  return esc(r[k]||'—');
- };
- return '<div class="table-wrap"><table><thead><tr>'+cols.map(c=>'<th>'+c[0]+'</th>').join('')+'<th>Actions</th></tr></thead><tbody>'+list.map(r=>'<tr>'+cols.map(c=>'<td>'+val(r,c[1])+'</td>').join('')+'<td><div class="actions"><button class="small-btn" data-edit="'+table+'" data-id="'+r.id+'">Edit</button><button class="small-btn" data-delete="'+table+'" data-id="'+r.id+'">Delete</button></div></td></tr>').join('')+'</tbody></table></div>';
-}
-function fieldHtml(field){
- const [name,label,type,required,options]=field;let control='';
- if(type==='select'){
-  let opts=[];
-  if(Array.isArray(options))opts=options.map(x=>[x,x]);
-  else if(options==='properties')opts=rows('properties').map(x=>[x.id,x.name]);
-  else if(options==='units')opts=rows('units').map(x=>[x.id,x.unit_number+' · '+(rows('properties').find(p=>p.id===x.property_id)?.name||'')]);
-  else if(options==='tenants')opts=rows('tenants').map(x=>[x.id,x.full_name]);
-  else if(options==='leases')opts=rows('leases').filter(x=>x.status==='active').map(x=>[x.id,(rows('tenants').find(t=>t.id===x.tenant_id)?.full_name||'Tenant')+' · '+(rows('units').find(u=>u.id===x.unit_id)?.unit_number||'Unit')]);
-  control='<select name="'+name+'" '+(required?'required':'')+'><option value="">Select...</option>'+opts.map(o=>'<option value="'+esc(o[0])+'">'+esc(o[1])+'</option>').join('')+'</select>';
- }else if(type==='textarea')control='<textarea name="'+name+'" rows="3"></textarea>';
- else control='<input name="'+name+'" type="'+type+'" '+(required?'required':'')+(type==='number'?' min="0" step="0.01"':'')+'>';
- return '<div class="field '+(type==='textarea'?'full-span':'')+'"><label>'+label+'</label>'+control+'</div>';
-}
-function renderSection(key){
- const cfg=configs[key];let table=cfg.table;let list=rows(table);
- $('#pageTitle').textContent=cfg.title;$('#pageSubtitle').textContent=cfg.subtitle;
- let body=key==='properties'?'<div class="panel"><div class="panel-head"><h3>Properties</h3><span class="muted">'+list.length+' total</span></div>'+tableHtml('properties',list)+'</div>':
- key==='tenants'?'<div class="panel"><div class="panel-head"><h3>Tenant directory</h3><span class="muted">'+list.length+' total</span></div>'+tableHtml('tenants',list)+'</div>':
- key==='leases'?'<div class="panel"><div class="panel-head"><h3>Lease register</h3><span class="muted">'+list.length+' total</span></div>'+tableHtml('leases',list)+'</div>':
- key==='payments'?'<div class="panel"><div class="panel-head"><h3>Payment history</h3><span class="muted">'+list.length+' total</span></div>'+tableHtml('payments',list)+'</div>':
- key==='expenses'?'<div class="panel"><div class="panel-head"><h3>Expense register</h3><span class="muted">'+list.length+' total</span></div>'+tableHtml('expenses',list)+'</div>':
- '<div class="panel"><div class="panel-head"><h3>Repair register</h3><span class="muted">'+list.length+' total</span></div>'+tableHtml('maintenance_requests',list)+'</div>';
- if(key==='properties')body+='<div class="panel"><div class="panel-head"><h3>Rental units</h3><span class="muted">'+rows('units').length+' total</span></div>'+tableHtml('units',rows('units'))+'</div>';
- if(key==='properties')body+='<div class="panel form-panel"><h3>Add a rental unit</h3><form id="unitForm"><div class="form-grid">'+configs.units.fields.map(fieldHtml).join('')+'</div><button class="btn primary" type="submit">Save unit</button></form></div>';
- const form='<section class="panel form-panel"><h3 id="formTitle">Add new record</h3><form id="recordForm"><input type="hidden" name="id"><div class="form-grid">'+cfg.fields.map(fieldHtml).join('')+'</div><div style="display:flex;gap:8px;align-items:center"><button class="btn primary" type="submit" id="saveBtn">Save record</button><button class="btn light hidden" type="button" id="cancelEdit">Cancel</button></div></form></section>';
- $('#pageContent').innerHTML='<div class="content-layout"><div>'+body+'</div>'+form+'</div>';
- $('#recordForm').addEventListener('submit',e=>saveRecord(e,cfg.table));
- if($('#unitForm'))$('#unitForm').addEventListener('submit',e=>saveRecord(e,'units'));
- $('#cancelEdit').addEventListener('click',()=>{state.editing=null;renderSection(key)});
-}
-async function saveRecord(e,table){
- e.preventDefault();const form=e.currentTarget;const fd=new FormData(form);const obj={};
- for(const [k,v] of fd.entries()){if(k==='id'){if(v)obj.id=v;continue}if(v!=='')obj[k]=v}
- if(table!=='properties'&&table!=='tenants')obj.organization_id=state.org.id;
- if(table==='properties'||table==='tenants')obj.organization_id=state.org.id;
- ['bedrooms','monthly_rent','deposit','amount','cost'].forEach(k=>{if(obj[k]!==undefined)obj[k]=Number(obj[k])});
- try{const {error}=obj.id?await sb.from(table).update(obj).eq('id',obj.id):await sb.from(table).insert(obj);if(error)throw error;
- if(table==='leases'&&obj.status==='active'&&obj.unit_id)await sb.from('units').update({status:'occupied'}).eq('id',obj.unit_id);
- await loadAll();toast('Record saved successfully.');renderPage(state.page);
- }catch(err){toast(err.message||'Could not save record.')}
-}
-async function deleteRecord(table,id){
- if(!confirm('Delete this record? This action cannot be undone.'))return;
- try{const {error}=await sb.from(table).delete().eq('id',id);if(error)throw error;await loadAll();toast('Record deleted.');renderPage(state.page)}catch(e){toast(e.message)}
-}
-function editRecord(table,id){
- const row=rows(table).find(x=>x.id===id);if(!row)return;
- let section=table==='maintenance_requests'?'maintenance':table;
- if(table==='units')section='properties';
- state.page=section;renderPage(section);
- const form=section==='properties'&&table==='units'?$('#unitForm'):$('#recordForm');
- if(!form)return;
- for(const [k,v] of Object.entries(row)){const el=form.elements.namedItem(k);if(el)el.value=v??''}
- const idEl=form.elements.namedItem('id');if(idEl)idEl.value=row.id;
- const title=form.querySelector('h3');if(title)title.textContent='Edit record';
- const cancel=$('#cancelEdit');if(cancel)cancel.classList.remove('hidden');
- form.scrollIntoView({behavior:'smooth',block:'center'});
-}
-function renderPage(key){
- state.page=key;document.querySelectorAll('.nav-btn[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===key));
- if(key==='overview'){$('#pageTitle').textContent='Overview';$('#pageSubtitle').textContent='Your rental portfolio at a glance.';$('#pageContent').innerHTML=overview()}
- else if(configs[key])renderSection(key);
- else if(key==='settings'){$('#pageTitle').textContent='Account settings';$('#pageSubtitle').textContent='Your rental portfolio profile.';$('#pageContent').innerHTML='<section class="panel" style="max-width:620px"><h3>Portfolio details</h3><div class="field"><label>Portfolio name</label><input id="orgEdit" value="'+esc(state.org.name)+'"></div><button class="btn primary" id="saveOrg">Save portfolio name</button><p class="muted" style="margin-top:18px">Signed in as '+esc(state.user.email)+' · Role: '+esc(state.role)+'</p></section>';$('#saveOrg').onclick=async()=>{const {error}=await sb.from('organizations').update({name:$('#orgEdit').value}).eq('id',state.org.id);if(error)toast(error.message);else{await loadAll();toast('Portfolio updated.')}}}
-}
-async function startSession(user){
- state.user=user;try{
-  const {data:admin,error}=await sb.from('platform_admins').select('user_id').eq('user_id',user.id).maybeSingle();
-  if(error)throw error;
-  if(admin){
-   state.isDeveloper=true;
-   const {data:profile}=await sb.from('profiles').select('full_name').eq('id',user.id).maybeSingle();state.profile=profile;
-   await loadDeveloperData();showApp();renderDeveloperPage('developer-overview');return;
-  }
-  state.isDeveloper=false;await loadAll();showApp();renderPage('overview');
- }catch(e){showAuth();authMessage(e.message)}
-}
-$('#showSignup').onclick=()=>{$('#loginBox').classList.add('hidden');$('#signupBox').classList.remove('hidden');authMessage('')};
-$('#showLogin').onclick=()=>{$('#signupBox').classList.add('hidden');$('#loginBox').classList.remove('hidden');authMessage('')};
-$('#loginForm').addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.currentTarget);const {data,error}=await sb.auth.signInWithPassword({email:f.get('email'),password:f.get('password')});if(error)authMessage(error.message);else await startSession(data.user)});
-$('#signupForm').addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.currentTarget);authMessage('Creating your account...');const {data,error}=await sb.auth.signUp({email:f.get('email'),password:f.get('password'),options:{data:{full_name:f.get('full_name'),organization_name:f.get('organization_name')}}});if(error){authMessage(error.message);return}if(data.session)await startSession(data.user);else authMessage('Account created. Check your email to confirm registration, then sign in.')});
-$('#logoutBtn').onclick=async()=>{await sb.auth.signOut();state.user=null;showAuth()};
-$('#menuBtn').onclick=()=>$('#sidebar').classList.toggle('open');
-document.addEventListener('click',e=>{
- const dev=e.target.closest('[data-devpage]');if(dev){renderDeveloperPage(dev.dataset.devpage);$('#sidebar').classList.remove('open')}
- const orgAction=e.target.closest('[data-org-status]');if(orgAction)setOrganizationStatus(orgAction.dataset.orgId,orgAction.dataset.orgStatus);
- const nav=e.target.closest('[data-page]');if(nav){renderPage(nav.dataset.page);$('#sidebar').classList.remove('open')}
- const go=e.target.closest('[data-go]');if(go)renderPage(go.dataset.go);
- const del=e.target.closest('[data-delete]');if(del)deleteRecord(del.dataset.delete,del.dataset.id);
- const edit=e.target.closest('[data-edit]');if(edit)editRecord(edit.dataset.edit,edit.dataset.id);
-});
-sb.auth.onAuthStateChange((_event,session)=>{if(session?.user&&!state.user)startSession(session.user);if(!session){state.user=null;showAuth()}});
-const {data:{session}}=await sb.auth.getSession();if(session?.user)await startSession(session.user);else showAuth();
-</script>
-</body></html>
+function modal(title,body){$('#modal').innerHTML='<div class="modalbg" id="bg"><div class="modal"><div class="modalhead"><h2>'+title+'</h2><button class="btn soft" id="close">Close</button></div>'+body+'</div></div>';$('#close').onclick=()=>$('#modal').innerHTML='';$('#bg').onclick=e=>{if(e.target.id==='bg')$('#modal').innerHTML=''}}
+function customerForm(){modal('Register customer','<form id="cf"><div class="field"><label>Full name</label><input name="full_name" required></div><div class="field"><label>Phone</label><input name="phone" required></div><div class="field"><label>Email</label><input name="email" type="email"></div><div class="field"><label>Notes</label><textarea name="notes"></textarea></div><button class="btn primary">Save customer</button></form>');$('#cf').onsubmit=async e=>{e.preventDefault();let x=Object.fromEntries(new FormData(e.target));let {error}=await sb.from('repair_customers').insert({...x,organization_id:S.org.id});if(error)return toast(error.message);$('#modal').innerHTML='';await refresh();toast('Customer saved')}}
+function jobForm(job=null){if(!S.customers.length){toast('Register a customer first.');customerForm();return}let opts=S.customers.map(c=>'<option value="'+c.id+'" '+(job?.customer_id===c.id?'selected':'')+'>'+esc(c.full_name)+' · '+esc(c.phone)+'</option>').join(''),statuses=['Received','Diagnosing','Waiting for Parts','In Progress','Ready for Collection','Collected','Cancelled'];modal(job?'Edit repair job':'Receive phone','<form id="jf"><div class="formgrid"><div class="field wide"><label>Customer</label><select name="customer_id" required>'+opts+'</select></div><div class="field"><label>Job number</label><input name="job_number" required value="'+esc(job?.job_number||'STM-'+Date.now().toString().slice(-7))+'" '+(job?'readonly':'')+'></div><div class="field"><label>Brand</label><select name="device_brand" required>'+['Samsung','Tecno','Infinix','Itel','Xiaomi','Oppo','Vivo','Huawei','Nokia','Google Pixel','Other'].map(x=>'<option '+(job?.device_brand===x?'selected':'')+'>'+x+'</option>').join('')+'</select></div><div class="field"><label>Model</label><input name="device_model" required value="'+esc(job?.device_model||'')+'"></div><div class="field"><label>Service type</label><select name="service_type">'+['Diagnosis','Software repair','Firmware service','Screen repair','Battery repair','Charging repair','Hardware repair','Data transfer','Other'].map(x=>'<option '+(job?.service_type===x?'selected':'')+'>'+x+'</option>').join('')+'</select></div><div class="field wide"><label>Reported issue</label><textarea name="reported_issue" required>'+esc(job?.reported_issue||'')+'</textarea></div><div class="field"><label>Status</label><select name="status">'+statuses.map(x=>'<option '+(job?.status===x?'selected':'')+'>'+x+'</option>').join('')+'</select></div><div class="field"><label>Technician</label><input name="technician_name" value="'+esc(job?.technician_name||'')+'"></div><div class="field"><label>Quoted cost</label><input name="quoted_cost" type="number" min="0" step=".01" value="'+(job?.quoted_cost||0)+'"></div><div class="field"><label>Final cost</label><input name="final_cost" type="number" min="0" step=".01" value="'+(job?.final_cost||0)+'"></div><div class="field"><label>Amount paid</label><input name="amount_paid" type="number" min="0" step=".01" value="'+(job?.amount_paid||0)+'"></div><div class="field"><label>Due date</label><input name="due_at" type="date" value="'+esc(job?.due_at||'')+'"></div><div class="field wide"><label>Accessories received</label><input name="accessories" value="'+esc(job?.accessories||'')+'"></div><div class="field wide"><label>Diagnosis / work done</label><textarea name="diagnosis">'+esc(job?.diagnosis||'')+'</textarea></div></div><button class="btn primary">Save repair job</button></form>');$('#jf').onsubmit=async e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));d.organization_id=S.org.id;['quoted_cost','final_cost','amount_paid'].forEach(k=>d[k]=Number(d[k]||0));d.payment_status=d.amount_paid===0?'Unpaid':d.amount_paid>=d.final_cost?'Paid':'Part Paid';if(job){let {error}=await sb.from('repair_jobs').update(d).eq('id',job.id);if(error)return toast(error.message)}else{let {error}=await sb.from('repair_jobs').insert(d);if(error)return toast(error.message)}$('#modal').innerHTML='';await refresh();toast('Repair job saved')}}
+function firmwareForm(){modal('Add firmware record','<form id="ff"><div class="formgrid"><div class="field"><label>Brand</label><input name="brand" required></div><div class="field"><label>Exact model / variant</label><input name="model" required></div><div class="field"><label>Region</label><input name="region"></div><div class="field"><label>Build version</label><input name="build_version"></div><div class="field"><label>Android version</label><input name="android_version"></div><div class="field"><label>Firmware file name</label><input name="file_name" required></div><div class="field wide"><label>SHA-256 checksum</label><input name="checksum_sha256"></div><div class="field wide"><label>Official source URL</label><input name="source_url" type="url"></div><div class="field wide"><label>Notes</label><textarea name="notes"></textarea></div></div><button class="btn primary">Save firmware metadata</button></form>');$('#ff').onsubmit=async e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));let {error}=await sb.from('firmware_catalog').insert({...d,organization_id:S.org.id});if(error)return toast(error.message);$('#modal').innerHTML='';await refresh();toast('Firmware record saved')}}
+async function detail(id){let j=S.jobs.find(x=>x.id===id),c=S.customers.find(x=>x.id===j.customer_id)||{},r=await sb.from('service_logs').select('*').eq('job_id',id).order('created_at',{ascending:false});if(r.error)return toast(r.error.message);let logs=(r.data||[]).map(x=>'<p>'+esc(x.message)+' <small class="muted">'+new Date(x.created_at).toLocaleString()+'</small></p>').join('')||'<p class="muted">No technician notes.</p>';modal('Job '+esc(j.job_number),'<p><b>'+esc(c.full_name)+'</b> · '+esc(c.phone)+'</p><p>'+esc(j.device_brand)+' '+esc(j.device_model)+' · '+tag(j.status)+'</p><p>Issue: '+esc(j.reported_issue)+'</p><p>Diagnosis: '+esc(j.diagnosis||'Not entered')+'</p><hr><h3>Service history</h3>'+logs+'<form id="nf"><div class="field"><label>Add technician note</label><textarea name="message" required></textarea></div><button class="btn primary">Save note</button></form>');$('#nf').onsubmit=async e=>{e.preventDefault();let message=new FormData(e.target).get('message');let {error}=await sb.from('service_logs').insert({organization_id:S.org.id,job_id:id,message,event_type:'Technician note',created_by:S.user.id});if(error)return toast(error.message);toast('Note saved');detail(id)}}
+async function refresh(){await load();render(S.page)}
+$('#toggleAuth').onclick=()=>{let signup=$('#signup').classList.toggle('hide');$('#login').classList.toggle('hide',!signup);$('#authTitle').textContent=signup?'Create workshop account':'Welcome back';$('#toggleAuth').textContent=signup?'Back to sign in':'Create an account'};
+$('#login').onsubmit=async e=>{e.preventDefault();let f=new FormData(e.target);$('#authMsg').textContent='Signing in...';let {data,error}=await sb.auth.signInWithPassword({email:f.get('email'),password:f.get('password')});if(error)showAuth(error.message);else await start(data.user)};
+$('#signup').onsubmit=async e=>{e.preventDefault();let f=new FormData(e.target);let {data,error}=await sb.auth.signUp({email:f.get('email'),password:f.get('password'),options:{data:{full_name:f.get('full_name'),organization_name:f.get('organization_name')}}});if(error)return showAuth(error.message);if(data.session)await start(data.user);else showAuth('Account created. Confirm your email, then sign in.')};
+$('#logout').onclick=async()=>{await sb.auth.signOut();S.user=null;showAuth()};$('#menu').onclick=()=>$('#side').classList.toggle('open');
+document.addEventListener('click',e=>{let p=e.target.closest('[data-page]');if(p)render(p.dataset.page);let a=e.target.closest('[data-action]');if(a){if(a.dataset.action==='job')jobForm();if(a.dataset.action==='customer')customerForm();if(a.dataset.action==='firmware')firmwareForm()}let ed=e.target.closest('[data-edit]');if(ed)jobForm(S.jobs.find(j=>j.id===ed.dataset.edit));let dt=e.target.closest('[data-detail]');if(dt)detail(dt.dataset.detail)});
+sb.auth.onAuthStateChange((_e,s)=>{if(s?.user&&!S.user)start(s.user);if(!s){S.user=null;showAuth()}});
+let {data:{session}}=await sb.auth.getSession();if(session?.user)await start(session.user);
+</script></body></html>
