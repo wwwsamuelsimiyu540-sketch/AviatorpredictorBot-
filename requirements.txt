@@ -1,2 +1,4 @@
-# Stage 1 uses only Python's standard library.
-# MetaTrader5 integration will be added for a compatible Windows terminal later.
+Flask==3.1.1
+gunicorn==23.0.0
+pandas==2.2.3
+yfinance==0.2.65
