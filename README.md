@@ -1,40 +1,39 @@
-# SAEM TECH MOBILE
+# MT5 BOT TRADER
 
-This repository now contains the SAEM TECH MOBILE phone repair and servicing application. The former MyHouseManager rental interface has been replaced.
+A Python-based Forex trading system project, developed from an Android phone using GitHub.
 
-## Web application
-- Supabase email/password login and workshop signup
-- Workshop-specific customer and repair records
-- Repair intake, job number, phone brand/model, issue, status, technician, due date, quoted/final cost and payment tracking
-- Technician service notes
-- Firmware metadata catalogue with exact model, region, build and SHA-256 fields
-- Device manager, file handling and diagnostics setup guidance
-- Responsive layout for desktop and Android browsers
+## Current status
 
-## Backend
-Supabase project: https://ncovltxmkllzkwcdjnna.supabase.co
+The `index.html` file contains the first responsive dashboard preview. It is a user-interface preview only: it does not fetch live prices, connect to a broker, or place trades.
 
-New tables: `repair_customers`, `repair_jobs`, `service_logs`, `firmware_catalog`. They have RLS enabled and workshop membership policies. The original rental tables are retained but are no longer used by this application. Never expose a Supabase service-role or secret key in the browser.
+## Planned modules
 
-The applied database migration is named `saem_tech_mobile_servicing_schema`. Its SQL is stored in `database/saem-tech-mobile-schema.sql`.
+- Market data feed and currency-pair watchlist
+- RSI, MACD and moving-average strategy indicators
+- BUY, SELL and HOLD signal engine
+- Manual signal approval
+- Automatic execution through a compatible desktop MetaTrader 5 terminal
+- Position sizing, stop loss, take profit and daily loss limits
+- Historical backtesting and performance reporting
+- Dashboard and trade history
 
-## Run locally
-```bash
-python -m http.server 8000
-```
-Open http://localhost:8000.
+## Architecture
 
-## GitHub Pages
-Configure Settings → Pages → Deploy from a branch → `main` → `/(root)`.
-Expected URL: https://wwwsamuelsimiyu540-sketch.github.io/Myhousemanager/
+- Android browser / GitHub Codespaces: development and project management
+- Python: analysis, strategy, risk and application services
+- Desktop Windows MT5 terminal: broker connection and order execution
+- Demo account: initial integration and testing
 
-Set the Supabase Auth Site URL and redirect URLs to the published GitHub Pages URL.
-
-## Device servicing
-Direct USB communication requires the Windows Python desktop companion and Android SDK Platform Tools (ADB/Fastboot). A browser page cannot execute ADB/Fastboot. Download Platform Tools from https://developer.android.com/tools/releases/platform-tools.
-
-## Install on Android
-The responsive web app is configured as a PWA. Open the published site in Chrome on Android and use the browser menu → **Install app** or **Add to Home screen**. The first offline shell is cached; sign-in and database actions still need an internet connection.
+The official MetaTrader 5 Python package communicates with a running desktop MT5 terminal; the Android MT5 app itself does not host Python Expert Advisors. Plan for a Windows computer or VPS for live terminal integration.
 
 ## Safety
-No FRP/account/screen-lock bypass, no device identity changes. File transfer is limited to files the owner-authorised device exposes. Generic firmware flashing is not provided; future flashing support must be exact-model and manufacturer-specific.
+
+All initial work must use historical data or a demo account. Automatic execution stays disabled until strategy tests, order validation, position sizing and hard risk limits are implemented. No strategy guarantees profit. Never commit broker passwords, API keys or other secrets.
+
+## Run the dashboard preview
+
+The current dashboard is static HTML. Open `index.html` in a browser, or enable GitHub Pages for the `main` branch (Settings → Pages → Deploy from a branch → `main` → `/(root)`).
+
+## Project identity
+
+Application name: **MT5 BOT TRADER**.
