@@ -1,10 +1,9 @@
 """Combined RSI + MACD + moving-average signal engine.
 
-This module only analyses supplied candle data. It never sends broker orders.
-Candles are dictionaries with a numeric 'close' value, ordered oldest first.
+This is a signal-only module: it analyses candle data and never sends orders.
+Candles must be ordered oldest first and contain a numeric 'close' field.
 """
 from __future__ import annotations
-
 from dataclasses import dataclass
 from typing import Sequence
 
@@ -15,41 +14,44 @@ class Signal:
     symbol: str
     timeframe: str
     price: float
-    rsi: float | None
-    macd: float | None
-    macd_signal: float | None
-    ma_fast: float | None
-    ma_slow: float | None
+    rsi: float
+    macd: float
+    macd_signal: float
+    ma_fast: float
+    ma_slow: float
     reason: str
 
 
-def _ema(values: Sequence[float], period: int) -> list[float]:
+def _ema_aligned(values: Sequence[float], period: int) -> list[float | None]:
     if period <= 0:
         raise ValueError("EMA period must be positive")
+    result: list[float | None] = [None] * len(values)
     if len(values) < period:
-        return []
+        return result
     alpha = 2.0 / (period + 1)
-    result = [sum(values[:period]) / period]
-    for value in values[period:]:
-        result.append((value * alpha) + (result[-1] * (1 - alpha)))
+    current = sum(values[:period]) / period
+    result[period - 1] = current
+    for index in range(period, len(values)):
+        current = values[index] * alpha + current * (1 - alpha)
+        result[index] = current
     return result
 
 
-def _rsi(values: Sequence[float], period: int = 14) -> float | None:
+def _rsi(values: Sequence[float], period: int = 14) -> float:
     if len(values) <= period:
-        return None
+        raise ValueError("Not enough candles for RSI.")
     changes = [values[i] - values[i - 1] for i in range(1, len(values))]
     gains = [max(change, 0.0) for change in changes]
     losses = [max(-change, 0.0) for change in changes]
     avg_gain = sum(gains[:period]) / period
     avg_loss = sum(losses[:period]) / period
     for gain, loss in zip(gains[period:], losses[period:]):
-        avg_gain = ((avg_gain * (period - 1)) + gain) / period
-        avg_loss = ((avg_loss * (period - 1)) + loss) / period
+        avg_gain = (avg_gain * (period - 1) + gain) / period
+        avg_loss = (avg_loss * (period - 1) + loss) / period
     if avg_loss == 0:
         return 100.0 if avg_gain > 0 else 50.0
-    relative_strength = avg_gain / avg_loss
-    return 100.0 - (100.0 / (1.0 + relative_strength))
+    rs = avg_gain / avg_loss
+    return 100.0 - (100.0 / (1.0 + rs))
 
 
 def analyse(
@@ -63,24 +65,24 @@ def analyse(
     trend_ma_fast: int = 20,
     trend_ma_slow: int = 50,
 ) -> Signal:
-    """Return BUY, SELL or HOLD after checking all three indicator groups."""
     closes = [float(candle["close"]) for candle in candles]
     required = max(rsi_period + 1, ema_slow + macd_signal_period, trend_ma_slow)
     if len(closes) < required:
-        raise ValueError(
-            f"Need at least {required} candles for the configured indicators; "
-            f"received {len(closes)}."
-        )
+        raise ValueError(f"Need at least {required} candles; received {len(closes)}.")
 
-    fast_ema = _ema(closes, ema_fast)
-    slow_ema = _ema(closes, ema_slow)
-    macd_line = [fast - slow for fast, slow in zip(fast_ema[-len(slow_ema):], slow_ema)]
-    signal_line = _ema(macd_line, macd_signal_period)
-    if not signal_line:
+    fast = _ema_aligned(closes, ema_fast)
+    slow = _ema_aligned(closes, ema_slow)
+    macd_values = [
+        fast_value - slow_value
+        for fast_value, slow_value in zip(fast, slow)
+        if fast_value is not None and slow_value is not None
+    ]
+    macd_signal_values = _ema_aligned(macd_values, macd_signal_period)
+    macd_value = macd_values[-1]
+    macd_signal_value = macd_signal_values[-1]
+    if macd_signal_value is None:
         raise ValueError("Not enough candles to calculate the MACD signal line.")
 
-    macd_value = macd_line[-1]
-    macd_signal_value = signal_line[-1]
     rsi_value = _rsi(closes, rsi_period)
     ma_fast = sum(closes[-trend_ma_fast:]) / trend_ma_fast
     ma_slow = sum(closes[-trend_ma_slow:]) / trend_ma_slow
@@ -98,15 +100,6 @@ def analyse(
     else:
         action, reason = "HOLD", "Indicator conditions do not agree; wait for confirmation."
 
-    return Signal(
-        action=action,
-        symbol=symbol,
-        timeframe=timeframe,
-        price=price,
-        rsi=round(rsi_value, 2),
-        macd=round(macd_value, 6),
-        macd_signal=round(macd_signal_value, 6),
-        ma_fast=round(ma_fast, 6),
-        ma_slow=round(ma_slow, 6),
-        reason=reason,
-    )
+    return Signal(action, symbol, timeframe, price, round(rsi_value, 2),
+                  round(macd_value, 6), round(macd_signal_value, 6),
+                  round(ma_fast, 6), round(ma_slow, 6), reason)
