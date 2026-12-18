@@ -1,0 +1,27 @@
+{
+  "application_name": "MT5 BOT TRADER",
+  "trading_modes": ["manual", "automatic"],
+  "default_mode": "manual",
+  "automatic_trading_enabled": false,
+  "symbols": ["EURUSD", "GBPUSD", "USDJPY"],
+  "timeframe": "M15",
+  "strategy": {
+    "name": "combined",
+    "rsi_period": 14,
+    "ema_fast": 12,
+    "ema_slow": 26,
+    "macd_signal": 9,
+    "trend_ma_fast": 20,
+    "trend_ma_slow": 50
+  },
+  "risk": {
+    "risk_per_trade_percent": 0.5,
+    "max_daily_loss_percent": 2.0,
+    "max_open_positions": 2,
+    "require_stop_loss": true
+  },
+  "execution": {
+    "environment": "demo",
+    "require_manual_approval": true
+  }
+}
