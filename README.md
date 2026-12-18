@@ -21,10 +21,10 @@ Python 3.10 or later:
 
 ```bash
 python -m unittest discover -s tests
-python -m bot.csv_runner sample_data/EURUSD_M15.csv --symbol EURUSD --timeframe M15
+python -m bot.csv_runner sample_data/SYNTHETIC_EURUSD_M15.csv --symbol EURUSD --timeframe M15
 ```
 
-The CSV must have a header row containing a `close` column and enough candles for the configured indicators.
+The included sample candles are synthetic test data, not real market prices. CSV files must contain a `close` column and enough candles for the configured indicators.
 
 ## Planned stages
 
