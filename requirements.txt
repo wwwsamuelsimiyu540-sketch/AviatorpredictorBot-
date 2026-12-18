@@ -1,1 +1,2 @@
-PySide6==6.10.1
+# Stage 1 uses only Python's standard library.
+# MetaTrader5 integration will be added for a compatible Windows terminal later.
