@@ -1,12 +1,12 @@
 {
-  "name": "SAEM TECH MOBILE",
-  "short_name": "SAEM MOBILE",
+  "name": "MT5 BOT TRADER",
+  "short_name": "MT5 BOT",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f3f6fb",
   "theme_color": "#101b2d",
-  "description": "Phone repair and servicing workshop manager",
+  "description": "Forex trading strategy and MT5 automation dashboard preview",
   "icons": [
     {
       "src": "./icon.svg",
