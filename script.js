@@ -1,0 +1,4 @@
+const el=id=>document.getElementById(id);
+async function api(method,body){const r=await fetch('/api/rounds',{method,headers:{'Authorization':'Bearer '+el('token').value,'Content-Type':'application/json'},...(body?{body:JSON.stringify(body)}:{})});const data=await r.json();if(!r.ok)throw Error(data.error||'Request failed');return data;}
+async function load(){try{const d=await api('GET');el('stats').textContent=JSON.stringify(d.statistics,null,2);el('rounds').replaceChildren(...d.rounds.map(r=>{const li=document.createElement('li');li.textContent=r.multiplier+'x — '+r.created_at;return li;}));el('status').textContent='History loaded';}catch(e){el('status').textContent=e.message;}}
+el('load').onclick=load;el('save').onclick=async()=>{try{await api('POST',{multiplier:el('value').value});el('value').value='';await load();}catch(e){el('status').textContent=e.message;}};
